@@ -1,7 +1,7 @@
 @font-face{font-family:Rokkitt;font-weight:700 800;font-display:swap;src:url(fonts/rokkitt.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:400 700;font-display:swap;src:url(fonts/figtree.woff2) format('woff2')}
 @font-face{font-family:Signs;font-weight:400 800;font-display:swap;src:url(fonts/signs.woff2) format('woff2');unicode-range:U+2032,U+2191,U+2193,U+266D,U+266F}
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b262c);--ink:light-dark(#12323a,#eef6f4);--soft:light-dark(#4a656b,#a9c3c4);--line:light-dark(#cfdcda,#28505a);--panel:light-dark(#e3f1ec,#123a43);--teal:#174a31;--red:#c23a22;--redtext:light-dark(#b8341d,#ff9c84);--lamp:#ffd48a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b262c);--ink:light-dark(#12323a,#eef6f4);--soft:light-dark(#4a656b,#a9c3c4);--line:light-dark(#cfdcda,#28505a);--panel:light-dark(#e3f1ec,#123a43);--teal:#0e4650;--red:#c23a22;--redtext:light-dark(#b8341d,#ff9c84);--lamp:#ffd48a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Signs,Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -16,7 +16,7 @@ button:active{transform:translateY(1px)}
 #mode{position:sticky;top:0;z-index:4;background:var(--teal);display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 16px}
 #mode button{color:#fff;border:2px solid #ffffff66;border-radius:10px;padding:6px;font:800 19px/1.1 Signs,Rokkitt,serif}#mode small{display:block;font:400 13px/1.2 Signs,Figtree,sans-serif}
 #mode [aria-pressed=true]{background:#fff;color:#12323a;border-color:#fff}
-:root[data-mode=c]{--teal:#0d1440;--panel:light-dark(#e4e9f7,#1c2c57);--line:light-dark(#cdd5ea,#33467f);--bg:light-dark(#fff,#0f1938)}
+:root[data-mode=c]{--teal:#14255a;--panel:light-dark(#e4e9f7,#1c2c57);--line:light-dark(#cdd5ea,#33467f);--bg:light-dark(#fff,#0f1938)}
 .pickw{display:flex;flex-wrap:wrap;gap:8px}.steps .less{display:block;padding:15px 0}.less span{display:block}.less b{font:800 22px/1.15 Signs,Rokkitt,serif}
 .faq{border-bottom:1px solid var(--line);padding-bottom:12px}.faq summary{cursor:pointer;min-height:48px;padding:12px 0 4px;font:800 20px/1.2 Signs,Rokkitt,serif}.faq p{margin-top:6px}
 .keysg{list-style:none;margin:0;padding:0}.keysg li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.keysg strong{font:800 30px/1 Signs,Rokkitt,serif}.keysg i{display:block;height:8px;border-radius:4px;background:var(--red);margin:6px 0 4px}
@@ -105,6 +105,6 @@ nav [aria-current]{background:#fff;color:#12323a;box-shadow:none}
 @media(min-width:900px){#live,#toast{bottom:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 /* the chromatic: gold mouthpiece, round holes, slide button at the right */
-.harp.ch{background:linear-gradient(#7a2039,#57122a 24%,#f6dfa0 27%,#cf9f45 50%,#8f6526 73%,#57122a 76%,#3f0b1d);border-radius:26px/40px;padding:26px 8px;position:relative;margin-right:18px}
+.harp.ch{background:linear-gradient(#f4efe2,#d8cfba 9%,#1f3b7c 12%,#14255a 24%,#fff0bd 27%,#dcae52 50%,#8f6526 73%,#14255a 76%,#0b173a);border-radius:26px/40px;padding:26px 8px;position:relative;margin-right:18px}
 .harp.ch::after{content:"";position:absolute;right:-17px;top:50%;width:18px;height:40px;margin-top:-20px;border-radius:4px 9px 9px 4px;background:linear-gradient(#fff,#b9c4d6)}
-.harp.ch div{background:none;padding:6px 2px}.harp.ch button{border-radius:20px;background:#2a1118}.harp.ch .on{background:var(--lamp)}.harp.ch .bad{background:#ff9c84}
+.harp.ch div{background:none;padding:6px 2px}.harp.ch button{border-radius:20px;background:#14244e}.harp.ch .on{background:var(--lamp)}.harp.ch .bad{background:#ff9c84}

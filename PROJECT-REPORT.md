@@ -4,9 +4,19 @@ Everything that has happened in this project: what was asked, decided, added, ch
 **Every pull request or push updates this file.** Never guess a reason: write "reason not recorded".
 
 ## Where it stands now
-27 December 2026: the app is built in `docs/`, with every stage of both harmonicas. It is not live yet: GitHub Pages has to be switched on by Po. Po is choosing between three pairs of train pictures.
+27 December 2026: the app is built in `docs/`, with every stage of both harmonicas. It is not live yet: GitHub Pages has to be switched on by Po. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
 
 ## Latest changes
+
+### 2026-12-27: The chosen trains
+- **Asked for:** "Keep original diatonic and use chromatic 2 but make it look more oriental express".
+- **Added:** a new chromatic train: a midnight blue and brass night express in the snow, with twelve round holes and the slide button at its right end.
+- **Changed:** the diatonic has its first picture and teal pages back. The chromatic's pages and hole picture are midnight blue and brass to match. The home screen icon shows the diatonic train.
+- **Removed, and why:** train pair 1 from the app, because Po chose others. It stays in `design/trains.html`.
+- **Kept as it was:** everything else.
+- **Decisions:** "oriental express" was read as the classic Orient Express sleeping cars: midnight blue, brass lining, cream roof. The lettering says "Night Express", because the real name belongs to a company.
+- **Checked:** the automatic tests, and every screen in a browser at phone and computer sizes. **Not checked:** a real phone, a real harmonica, the live address.
+- **Next:** Po switches on GitHub Pages and tries the app.
 
 ### 2026-12-27: The real app, and three pairs of trains
 - **Asked for:** "Okay build it." Then: "Can you change the whole train design? Two train should now look the same with just different holes amount give me some desing prototype first".
