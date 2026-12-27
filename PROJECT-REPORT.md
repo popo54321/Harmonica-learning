@@ -8,6 +8,15 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Any key, and songs that get harder
+- **Asked for:** "Generic name and key and on the song that practice did it slowly change as level climb?"
+- **Added:** a choice of 12 harmonica keys that changes the note names, sounds, chords, backing tracks and song check; songs for every stage, with their holes and speed.
+- **Changed:** the working name is now "Harmonica Practice". Stage steps use hole numbers and no longer name C.
+- **Removed, and why:** the name "Harmonica Line", because Po asked for generic names. **Kept as it was:** the look and the stages.
+- **Decisions:** the song order and speeds are the AI's judgement.
+- **Checked:** note names against known layouts for G, A, D and B♭; every screen at 390, 1280 and 360 pixels wide. **Not checked:** a real phone or real harmonica.
+- **Next:** Po's yes to the look.
+
 ### 2026-12-27: General names for the harmonicas
 - **Asked for:** "Should be generic name?", with a screenshot of the Harmonica screen.
 - **Changed:** model names became "Diatonic" and "Chromatic" on every screen, with a one-line explanation. Chosen buttons now stand out in the dark theme, where they were hard to tell apart.
