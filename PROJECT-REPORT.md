@@ -8,6 +8,20 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Goals, three levels for each skill, fast playing, and a key finder
+- **Asked for:** "select the key and then it show the type of music that is fit for, and also the mood and tone of each key"; what you must be able to do before you can jam, play by ear or make up riffs, because "once everyone finished all the whole checklist, they still struggle to play the song because they are not proficient"; and how to "jump into a fast song immediately".
+- **Added:** a Goals page with 7 goals in each mode and the level each skill needs; 12 diatonic and 11 chromatic skills with three levels (can do it, smooth, automatic); checks that time the player, count slips and name the change where they hesitate; "Jump into a fast line", which gives a new line every time and one go at it; copying by ear; keeping time; a daily practice built from what the chosen goal still needs; "I can already do all of these" on each stage; a key finder in both modes, which compares a key with C.
+- **Changed:** the bottom bar has seven tabs.
+- **Removed, and why:** nothing. **Kept as it was:** the checklist, daily practice by stage, and the music-to-key guide, as Po asked.
+- **Decisions:**
+  - Smooth means three good goes in a row. Automatic means fast on three different days, because one good day can be luck. The speeds are the AI's judgement.
+  - Fast lines never repeat, because the second go at a line tests memory. Dropping notes and keeping the beat is taught, and so is seeing groups of notes. A review of 15 small studies, mostly of pianists, found that experts look further ahead and read in groups: https://pmc.ncbi.nlm.nih.gov/articles/PMC8612695
+  - What each goal needs is the AI's judgement, with help from a teacher's list for middle-level players: https://www.harmonica.com/are-you-an-intermediate-harmonica-player/
+  - The key finder says that a key has no mood of its own. Low and high sound different, and speed and choice of notes carry most of the feeling: https://pmc.ncbi.nlm.nih.gov/articles/PMC4629484
+  - Order of keys to own: https://dummies.com/article/academics-the-arts/music/instruments/harmonica/round-out-your-harmonica-collection-with-additional-diatonic-harps-146679
+- **Checked:** 48 tests and 24 browser checks with computer-made harmonica sound, up to 160 notes a minute, at phone and computer sizes. **Not checked:** a real harmonica at speed.
+- **Next:** the Music section: finding a song's key, home note, bass and chords.
+
 ### 2026-12-27: A big listening display with a level bubble
 - **Asked for:** "it working but it hard to look espescially when you bend"; "we don't know if bend too far or note how much off. If we can have something like a level bubble to show how off it is that will be nice."
 - **Added:** a large dark display at the top while the app listens: the hole in very big figures, a spirit level with a bubble (left is too low or bent too far, right is too high or not far enough), the amount in words, a moving line that draws the bend past each note, buttons to choose which bend to aim for, and the last note kept on screen after playing stops. The screen stays on while listening.

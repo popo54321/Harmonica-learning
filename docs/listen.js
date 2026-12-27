@@ -29,14 +29,14 @@ function fft(re, im) {
 const cents = (a, b) => 1200 * Math.log2(a / b);
 const hz = m => 440 * 2 ** ((m - 69) / 12);
 
-// samples: SIZE floats. places: [{midi, hole, dir}] for every note the harmonica can make.
+// samples: a power of two of them. SIZE is the careful choice, half of that follows quick notes better. places: [{midi, hole, dir}] for every note the harmonica can make.
 // Returns null for silence or noise, otherwise {midi, cents, also: [midi...]}.
 export function analyse(samples, rate, places) {
   let sum = 0;
   for (const x of samples) sum += x * x;
   if (Math.sqrt(sum / samples.length) < 0.004) return null;
 
-  const n = SIZE, re = new Float64Array(n), im = new Float64Array(n);
+  const n = samples.length, re = new Float64Array(n), im = new Float64Array(n);
   for (let i = 0; i < n; i++) re[i] = samples[i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / n));
   fft(re, im);
   const step = rate / n, lo = Math.floor(120 / step), hi = Math.min(n / 2 - 2, Math.ceil(7200 / step));
