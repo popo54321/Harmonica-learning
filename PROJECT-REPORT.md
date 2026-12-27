@@ -8,6 +8,13 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: General names for the harmonicas
+- **Asked for:** "Should be generic name?", with a screenshot of the Harmonica screen.
+- **Changed:** model names became "Diatonic" and "Chromatic" on every screen, with a one-line explanation. Chosen buttons now stand out in the dark theme, where they were hard to tell apart.
+- **Removed, and why:** model names, for the reason above. **Kept as it was:** everything else.
+- **Checked:** every screen again at 390, 1280 and 360 pixels wide. **Not checked:** whether Po meant the app's name as well.
+- **Next:** Po's yes to the look.
+
 ### 2026-12-27: Clickable preview of the look
 - **Asked for:** a checklist and training guide for a Special 20 harmonica in C, as a web app, with a plan first.
 - **Added:** `design/look.html`, showing a first day, a half-way point and a practice in progress, on phone and computer; this report; `CLAUDE.md`.
