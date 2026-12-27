@@ -4,6 +4,7 @@ import {follow,steps,reached,paint,offBy,CLOSE} from './meter.js';
 import {places,label} from './notes.js';
 import {analyse,judge,steady,SIZE} from './listen.js';
 import {goalsUI} from './goals.js';
+import {musicUI,MNAV} from './music.js';
 import {diatonic,chromatic} from './keys.js';
 import {load,save,exportText,importText} from './store.js';
 const $=q=>document.querySelector(q),app=$('#app');
@@ -19,7 +20,7 @@ const name=(m,sh=sharp())=>(sh?SH:FL)[(m%12+12)%12]+(Math.floor(m/12)-1);
 const tr=(n,sh)=>name(midi(n)+off(),sh);const pc=(n,sh)=>nm(tr(n+'4',sh));
 const TRACK={pop:{n:'Pop and folk',k:'C',t:['C','G','Am','F','C','G','F','C']},blues:{n:'Blues',k:'G',t:[...'GGGGCCGGDCGD']}};let style='pop',ac,master,quiet=0;
 const audio=()=>{if(!ac){ac=new (window.AudioContext||webkitAudioContext)();master=ac.createDynamicsCompressor();master.connect(ac.destination)}ac.resume();return ac};
-function tone(m,t,d,type='sawtooth',v=.12){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=type;o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(f).connect(g).connect(master);quiet=Math.max(quiet,t+d);o.start(t);o.stop(t+d+.02)}
+function tone(m,t,d,type='sawtooth',v=.12){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=type;o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(f).connect(g).connect(master);quiet=Math.max(quiet,t+d);o.start(t);o.stop(t+d+.02);return o}
 const sound=n=>{audio();[].concat(n).forEach(x=>tone(midi(x),ac.currentTime,.9))};
 
 const CB=['C','E','G','C'],CD=['D','F','A','B'],UP={C:'C♯',D:'D♯',E:'F',F:'F♯',G:'G♯',A:'A♯',B:'C'};
@@ -56,6 +57,8 @@ const TDOES={deck:'The app calls the notes and keeps the count.',beat:'The app g
 
 // ---- goals and skills
 const GU=goalsUI({$,esc,get inst(){return inst},get S(){return S},get view(){return view},get playing(){return !!back},get tick(){return tick},mic:{get on(){return mic.on}},micOn:()=>micOn(),audio,tone,click:(t,hi)=>{tone(hi?91:84,t,.06,'square',.18)},off,draw:()=>draw(),go:v=>go(v),keep:()=>keep(),say:t=>say(t),today:()=>today(),plan:()=>plan(),partDone:i=>partDone(i),replan:()=>replan(),behind:()=>behind(),stopAll:()=>stopAll()});
+
+const MU=musicUI({$,get inst(){return inst},get S(){return S},get view(){return view},get key(){return key},mic:{get on(){return mic.on}},micOn:()=>micOn(),micOff:()=>micOff(),audio,tone,hush:()=>{if(ac)quiet=ac.currentTime},off,draw:()=>draw(),go:v=>go(v),keep:()=>keep(),today:()=>today()});
 
 // ---- what is saved
 let S=load(),inst=S.mode,open=null,X=null;
@@ -97,12 +100,12 @@ async function micOn(){
  if(!navigator.mediaDevices?.getUserMedia)return say('This browser can’t use the microphone. Try Chrome or Safari.');
  try{audio();mic.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
  catch(e){return say(e.name=='NotFoundError'?'No microphone was found on this device.':'The microphone is blocked. Allow it in your browser’s settings for this page, then try again. You can still mark notes yourself.')}
- const a=audio();mic.an=a.createAnalyser();mic.an.fftSize=SIZE;mic.src=a.createMediaStreamSource(mic.stream);mic.src.connect(mic.an);mic.half=a.createAnalyser();mic.half.fftSize=SIZE/2;mic.src.connect(mic.half);
+ const a=audio();mic.an=a.createAnalyser();mic.an.fftSize=SIZE;mic.src=a.createMediaStreamSource(mic.stream);mic.src.connect(mic.an);mic.half=a.createAnalyser();mic.half.fftSize=SIZE/2;mic.src.connect(mic.half);mic.big=a.createAnalyser();mic.big.fftSize=16384;mic.src.connect(mic.big);
  mic.stream.getAudioTracks()[0].addEventListener('ended',()=>{if(mic.on){micOff();say('Listening stopped.')}});
- mic.on=true;if(view!='skill')scrollTo(0,0);wake();Object.assign(now,{big:'',trail:[],top:null,quiet:true});now.f.reset();mic.steady=steady();mic.used='';mic.timer=setInterval(()=>{if(view=='skill'){if(!document.hidden)GU.look(mic.half,ac.sampleRate,ac.currentTime,met||back?1e9:quiet)}else if(mic.tick=!mic.tick)look()},30);draw()}
+ mic.on=true;if(view!='skill'&&!inMusic())scrollTo(0,0);wake();Object.assign(now,{big:'',trail:[],top:null,quiet:true});now.f.reset();mic.steady=steady();mic.used='';mic.timer=setInterval(()=>{if(view=='skill'){if(!document.hidden)GU.look(mic.half,ac.sampleRate,ac.currentTime,met||back?1e9:quiet)}else if(inMusic()){if(!document.hidden)MU.look(mic.big,mic.half,ac.sampleRate,ac.currentTime,quiet)}else if(mic.tick=!mic.tick)look()},30);draw()}
 // keep the screen on while listening, because nobody touches it while playing
 async function wake(){try{mic.lock=await navigator.wakeLock?.request('screen');if(!mic.on)mic.lock?.release()}catch{}}
-function micOff(){mic.lock?.release?.().catch?.(()=>{});mic.lock=null;clearInterval(mic.timer);mic.stream?.getTracks().forEach(t=>t.stop());mic.src?.disconnect();Object.assign(mic,{on:false,stream:null,an:null,src:null});draw()}
+function micOff(){MU.stopListening();mic.lock?.release?.().catch?.(()=>{});mic.lock=null;clearInterval(mic.timer);mic.stream?.getTracks().forEach(t=>t.stop());mic.src?.disconnect();Object.assign(mic,{on:false,stream:null,an:null,src:null});draw()}
 const want=t=>notes(t).map(midi);
 function target(){if(view=='practice')return want(plan()[step][3][pos]);if(view=='tool'){if(X.t.k=='hold'&&!X.t.t.includes('14'))return want(X.t.t);if(X.t.k=='deck'&&hears(X.t)&&X.items[X.at])return X.items[X.at].n.map(midi)}return null}
 const hears=t=>t.k=='deck'&&['Clean','Smooth','Found it'].includes(t.yes);
@@ -180,7 +183,8 @@ const tick='<span class="box"><svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/
 const notes=t=>inst=='c'?ctn(t.replace('*',' slide')):tn(t);
 const show=t=>t.includes('*')?t.replace('*','')+'<small>slide</small>':t;
 const NAV=[['today','Today','<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'],['stages','Stages','<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8M12 5h8M12 19h8"/>'],['goals','Goals','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/>'],['tests','Tests','<path d="M6 3h12v18H6zM9 9l2 2 4-4M9 16h6"/>'],['harmonica','Holes','<rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/>'],['tools','Tools','<path d="M8 3h8l4 18H4zM12 16l5-9"/>'],['learn','Learn','<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>']];
-$('#nav').innerHTML='<b>Harmonica Practice</b>'+NAV.map(n=>`<button data-go="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('');
+const inMusic=()=>view.startsWith('m-');let navNow=null;
+function setNav(){const L=inMusic()?MNAV:NAV;if(L==navNow)return;navNow=L;$('#nav').style.setProperty('--tabs',L.length);$('#nav').innerHTML='<b>Harmonica Practice</b>'+L.map(n=>`<button data-go="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('')}
 const harp=(on=[],bad=[])=>`<div class="harp"><div>${BLOW.map((b,i)=>{const h=i+1;return `<button data-h="${h}" class="${bad.includes(h)?'bad':on.includes(h)?'on':''}" aria-label="Hole ${h}, blow ${nm(tr(b))}, draw ${nm(tr(DRAW[i]))}"><i>${nm(tr(b))}↑</i><strong>${h}</strong><i>${nm(tr(DRAW[i]))}↓</i></button>`}).join('')}</div></div>`;
 const scene=()=>TRAIN[inst];
 let les='song',mus='irish';
@@ -221,7 +225,7 @@ travel:c=>c?`<p>For a quiet trip, a diatonic is smaller and tougher. Bring your 
 <h3>Play quietly</h3><ul class="why"><li>Close your hands around the back of it and breathe softly.</li><li>Stay on holes 1 to 6. The high holes carry furthest.</li><li>Choose a park, a beach or a balcony in the daytime. On trains, on planes and late in a hotel, leave it in the case and learn a song by listening.</li></ul>
 <h3>Ten quiet minutes</h3><p>Two minutes of slow breathing on holes 1, 2 and 3, five minutes on a song you know, then three minutes working out one line of a song you heard that day.</p>`};
 const V={
-goals:()=>GU.goals(),skill:()=>GU.skill(),
+goals:()=>GU.goals(),skill:()=>GU.skill(),...MU.views,
 today(){const p=plan(),D=day(),d=D.done.filter(Boolean).length,first=!S.days[inst].length&&!d&&!D.goal,n=p.findIndex((_,i)=>!D.done[i]),c=inst=='c',wk=S.days[inst].length,low=x=>/^(Work|A |One|Move|Steady|Train|Tongue|Warm|The|Slide|Every|Quick|Bend|Home|Leave|Play|Remember|High|Full|Vibrato|Hand)/.test(x)?x[0].toLowerCase()+x.slice(1):x;
 return `<div class="hero"><div><h1>${d==5?'Practice finished':first?'Your first practice':'Ready to play'}</h1><p>${first?(c?'Twenty minutes in five short parts, for the harmonica with 12 holes and a slide button.':'Twenty minutes in five short parts, for the small harmonica with 10 holes, in any key.'):`${D.goal?'Working towards: '+GU.name(D.goal)+'. '+GU.ready(D.goal).join(' of ')+' skills ready.':`${c?'Chromatic':'Diatonic'} stage ${D.stage+1}, ${LIST()[D.stage][0].toLowerCase()}.`} ${d} of 5 parts done today.`}</p>${n<0?'<p>Come back tomorrow, or repeat any part below.</p>':`<button class="go" data-start="${n}">${first?'Start practice':(d?'Carry on with ':'Start with ')+low(p[n][0])}</button>`}</div>${scene()}</div>
 <div class="wrap two"><section><h2>Today, 20 minutes</h2><ul class="steps">${p.map((x,i)=>`<li class="tl"><button data-day="${i}" aria-pressed="${!!D.done[i]}">${tick}<span><b>${x[0]}</b><span class="soft">${x[2]}</span></span><span>${x[1]} min</span></button><button class="open" data-start="${i}" aria-label="Open ${x[0]}">Open</button></li>`).join('')}</ul><p class="soft">Do the parts in any order. ${wk?`You have practised on ${wk} day${wk>1?'s':''}.`:''}</p>${behind()?`<button class="alt" data-newday>${S.goal[inst]?'Start practice for my goal today':`Use stage ${stageNow()+1} practice today`}</button>`:''}${S.goal[inst]?'':'<div class="say"><b>Can you do the steps, but not smoothly?</b><span>Choose a goal. The app then checks how smooth and fast you are, and builds your practice from what is missing.</span><button class="alt" data-go="goals">Choose a goal</button></div>'}</section>
@@ -258,15 +262,16 @@ const back2=n=>SH[(SEMI[n[0]]+(n[1]?1:0)-off()+24)%12];
 function fit(){const odd=[...songNotes].filter(n=>BASE[back2(n)]);return !songNotes.size?['Tap the notes in your song','The answer appears here.']:!odd.length?[`Your ${key} harmonica has every note`,'If it still won’t come, slow it down. If your song goes below hole 4, try starting higher: the low end is missing two notes.']:[odd.length>2?'Use the chromatic, or a harmonica in another key':odd.length==1&&back2(odd[0])!='D♯'?'Possible with a bend':'Hard on the diatonic, easy on the chromatic',odd.map(n=>`${n}: ${BASE[back2(n)]}`).join('. ')+'.']}
 function pad(){const h=sel,b=BEND[h]||[];return harp([h])+`<div class="play"><button data-n="${tr(BLOW[h-1])}"><b>${h}↑ ${nm(tr(BLOW[h-1]))}</b>Blow</button><button data-n="${tr(DRAW[h-1])}"><b>${h}↓ ${nm(tr(DRAW[h-1]))}</b>Draw</button>${b.map((n,i)=>`<button data-n="${tr(n)}"><b>${h}${h>7?'↑':'↓'}${'′'.repeat(i+1)} ${nm(tr(n))}</b>${b.length>1?`Bend ${i+1}`:'Bend'}</button>`).join('')}</div>`}
 let route0='';
-const hashOf=v=>v=='tool'?'tool-'+X.id:v=='lesson'?'lesson-'+les:v=='skill'?'skill-'+GU.current():v;
+const hashOf=v=>v.startsWith('m-')?MU.hash(v):v=='tool'?'tool-'+X.id:v=='lesson'?'lesson-'+les:v=='skill'?'skill-'+GU.current():v;
 function draw(){const a=document.activeElement,k=a&&app.contains(a)?(a.id?'#'+a.id:Object.keys(a.dataset)[0]?`[data-${Object.keys(a.dataset)[0]}="${a.dataset[Object.keys(a.dataset)[0]]}"]`:''):'';
-document.documentElement.dataset.mode=inst;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inst==inst));app.innerHTML=V[view]();if(mic.on&&['practice','tool','tools'].includes(view))putMeter();document.querySelectorAll('#nav button').forEach(b=>b.dataset.go==view||view=='practice'&&b.dataset.go=='today'||view=='skill'&&b.dataset.go=='goals'||view=='lesson'&&b.dataset.go=='learn'||view=='tool'&&b.dataset.go==X.from?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#live').hidden=!mic.on||!!$('#meter');if(k)try{$(k)?.focus({preventScroll:true})}catch{}}
-function show1(v){stopAll();view=v;pos=0;mic.used='';route0=hashOf(v);draw();scrollTo(0,0)}
-function go(v){view=v;const h=hashOf(v);show1(v);if(location.hash.slice(1)!=h)location.hash=h}
+const mode=inMusic()?'m':inst;setNav();document.documentElement.dataset.mode=mode;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inst==mode));app.innerHTML=V[view]();if(mic.on&&['practice','tool','tools'].includes(view))putMeter();document.querySelectorAll('#nav button').forEach(b=>b.dataset.go==(inMusic()?MU.tab(view):view)||view=='practice'&&b.dataset.go=='today'||view=='skill'&&b.dataset.go=='goals'||view=='lesson'&&b.dataset.go=='learn'||view=='tool'&&b.dataset.go==X.from?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#live').hidden=!mic.on||view=='m-listen'||!!$('#meter');if(k)try{$(k)?.focus({preventScroll:true})}catch{}}
+function show1(v){stopAll();if(mic.on&&MU.leaves(view,v))micOff();MU.hush();view=v;pos=0;mic.used='';route0=hashOf(v);draw();scrollTo(0,0)}
+function go(v){const h=hashOf(v);show1(v);if(location.hash.slice(1)!=h)location.hash=h}
 function setMode(m){if(m==inst)return;stopAll();S.key[inst]=key;inst=m;key=S.key[m];open=null;slide=false;songNotes=ex();keep()}
 function openTool(i,j,from){setTool(i,j,from);go('tool')}
 // the address bar decides the screen, so the phone's back button works
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(h==route0)return;const [a,...b]=h.split('-');
+ if(a=='m')return show1(MU.route(h));
  if(a=='tool'&&b.length==2){const m=b[0]=='c'?'c':'d';let f=null;IDS[m].forEach((s,i)=>s.forEach((x,j)=>{if(x==b[1]&&TOOL[m][i][j])f=[i,j]}));if(f){setMode(m);if(!X||X.id!=m+'-'+b[1])setTool(...f,'stages');return show1('tool')}}
  if(a=='lesson'){let f=LESS[inst].find(x=>x[0]==b[0]);if(!f){const o=inst=='c'?'d':'c';if(LESS[o].find(x=>x[0]==b[0])){setMode(o);f=1}}if(f){les=b[0];return show1('lesson')}}
  if(a=='skill'&&b.length==2){setMode(b[0]=='c'?'c':'d');if(GU.has(b[1])){if(GU.current()!=h.slice(6))GU.open(b[1]);return show1('skill')}}
@@ -280,6 +285,7 @@ function startBack(o=off(),st=style){audio();const R={G:43,C:48,D:50,A:45,F:41},
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('toast'in d){$('#toast').hidden=true;toastDo?.()}
  else if(d.go)go(d.go);
+ else if(MU.click(d)){}
  else if('mic'in d)mic.on?micOff():micOn();
  else if('pick'in d){now.pick=d.pick;meter();$(`#mpick [data-pick="${d.pick}"]`)?.focus()}
  else if('undo'in d){X.at--;X.ok.length=X.at;mic.used='';draw()}
@@ -310,7 +316,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.day!=null){finish(+d.day,!day().done[d.day]);draw()}
  else if(d.t){const[i,j]=d.t.split(',');const id=idOf(i,j);if(S.ticks[id])delete S.ticks[id];else{S.ticks[id]=today();if(+j==LIST()[i][2].length-1&&S.stage[inst]==+i)S.stage[inst]=null;navigator.storage?.persist?.()}open=+i;keep();if(view=='tool'&&run)stopAll();draw()}
  else if(d.h){if(view=='practice'||view=='tools'){sound(tr(BLOW[d.h-1]))}else{sel=+d.h;draw();$(`[data-h="${sel}"]`).focus({preventScroll:true})}}
- else if(d.inst){if(d.inst!=inst){const v=view=='skill'?'goals':view=='tool'?X.from:view=='lesson'?'learn':view=='practice'?'today':view;setMode(d.inst);go(v)}}
+ else if(d.inst=='m'){if(!inMusic())go('m-home')}
+ else if(d.inst){if(inMusic()){setMode(d.inst);go('today')}else if(d.inst!=inst){const v=view=='skill'?'goals':view=='tool'?X.from:view=='lesson'?'learn':view=='practice'?'today':view;setMode(d.inst);go(v)}}
  else if(d.ch){csel=+d.ch;if(view=='practice'||view=='tools'){sound(cn(csel));return}draw();$(`[data-ch="${csel}"]`).focus({preventScroll:true})}
  else if('slide'in d){slide=!slide;draw()}
  else if(d.song){songNotes.has(d.song)?songNotes.delete(d.song):songNotes.add(d.song);audio();tone(60+Object.keys(ORD).indexOf(d.song),ac.currentTime,.5);draw()}
@@ -324,7 +331,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('change',e=>{if(e.target.id=='key'){stopAll();key=e.target.value;songNotes=ex();keep();draw();$('#key').focus({preventScroll:true})}});
 document.addEventListener('input',e=>{const f=e.target.dataset;if(f.ks){GU.typed(+f.ks,e.target.value);return}if(f.f){rows()[f.r][f.f]=e.target.value;keep();return}if(e.target.id=='tempo'){bpm=+e.target.value;keep();$('#bpm').textContent=bpm}});
 document.addEventListener('toggle',e=>{if(e.target.dataset?.i!=null&&e.target.open)open=+e.target.dataset.i},true);
-document.addEventListener('change',async e=>{if(e.target.id!='file'||!e.target.files[0])return;const old=exportText(S),t=await e.target.files[0].text(),n=importText(t);if(!n)return say('That file isn’t a Harmonica Practice backup. Nothing was changed.');
+document.addEventListener('change',async e=>{if(MU.change(e))return;if(e.target.id!='file'||!e.target.files[0])return;const old=exportText(S),t=await e.target.files[0].text(),n=importText(t);if(!n)return say('That file isn’t a Harmonica Practice backup. Nothing was changed.');
  const use=s=>{S=s;inst=S.mode;key=S.key[inst];bpm=S.bpm;songNotes=ex();save(S);go('today')};use(n);say('Backup loaded.',['Undo',()=>use(importText(old))])});
 $('#live').addEventListener('click',micOff);
 window.addEventListener('hashchange',route);

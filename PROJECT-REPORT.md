@@ -4,9 +4,22 @@ Everything that has happened in this project: what was asked, decided, added, ch
 **Every pull request or push updates this file.** Never guess a reason: write "reason not recorded".
 
 ## Where it stands now
-27 December 2026: the app is built in `docs/`, with every stage of both harmonicas. It is live at https://popo54321.github.io/Harmonica-learning/ and Po has tried it. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
+27 December 2026: the app is built in `docs/`, with every stage of both harmonicas, goals with three skill levels, and a Music section. It is live at https://popo54321.github.io/Harmonica-learning/ and Po has tried it. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
 
 ## Latest changes
+
+### 2026-12-27: Music, a third section beside Diatonic and Chromatic
+- **Asked for:** "try to find the key and try to find the chord to jam, or find the key, bass key of the song"; "it deserves another section, not just in chromatic and diatonic, but basically music theory and learn to understand music session with the practice."
+- **Added:** a Music button at the top with its own colours, station picture and bottom bar. In it: ten short lessons from zero (sharps and flats, home, major and minor, numbers, chords, bass, finding the key, choosing the harmonica, common chord patterns, joining a song you don't know); "Find the key of a song", which listens to a song and suggests its key, chords and harmonica, and can hide its answer until the player has guessed; the chords in each key, to hear; seven ear exercises with three levels each; a band that plays in a secret key to jam with.
+- **Changed:** each diatonic and chromatic goal now also lists the Music exercises it needs. The bottom bar shows the tabs of the section you are in.
+- **Removed, and why:** nothing. **Kept as it was:** both harmonica modes and their progress.
+- **Decisions:**
+  - No five-line music. Notes are taught as names, numbers 1 to 7 and holes, because Po can't read the staff.
+  - The app says how sure it is of a key, always names the partner key with the same notes, and lists when it can go wrong. A minor key and its major partner share every note, so sound alone can't always separate them.
+  - Two chord patterns were left out of the exercises because their home note can fairly be heard in two places.
+  - Which Music level each goal needs, and the pass marks (8 of 10, or 4 of 5 with the harmonica), are the AI's judgement.
+- **Checked:** 60 tests, and 28 browser checks at phone and computer sizes, all with computer-made sound. The key's notes were right in all 12 keys for six chord patterns. One older check of the level bubble read it too early; the check was corrected, not the app. **Not checked:** real recordings, a real harmonica, a real phone.
+- **Next:** adjust the key finding, levels and speeds from what Po finds with real songs.
 
 ### 2026-12-27: Goals, three levels for each skill, fast playing, and a key finder
 - **Asked for:** "select the key and then it show the type of music that is fit for, and also the mood and tone of each key"; what you must be able to do before you can jam, play by ear or make up riffs, because "once everyone finished all the whole checklist, they still struggle to play the song because they are not proficient"; and how to "jump into a fast song immediately".

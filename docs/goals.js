@@ -4,6 +4,10 @@ import { SKILLS, GOALS, LEVELS, RULE, EARNOTES, FASTSPEED, SHAPES, newRun, resul
 import { places } from './notes.js';
 import { analyse } from './listen.js';
 
+import { DRILLS } from './theory.js';
+// which exercises from the Music section each goal leans on
+const MUSIC = { anyone: { jam: 2, harp: 2, bass: 2 }, pop: { home: 1, harp: 1 }, folk: { home: 1, mood: 1 }, blues: { bass: 1, harp: 2 }, classical: { mood: 1 }, ear: { home: 2, steps: 2 }, riffs: { home: 1, steps: 1 }, tune: { home: 1, mood: 1, names: 1 } };
+
 export function goalsUI(A) {
   const { $, esc } = A; let picked = null, K = null, buf = new Float32Array(4096);
   const skills = () => SKILLS[A.inst], id = k => A.inst + '-' + k, rec = k => A.S.skills[id(k)] || {}, lv = k => rec(k).lv || 0;
@@ -17,7 +21,7 @@ export function goalsUI(A) {
 <div class="goals">${Object.entries(G).map(([k, v]) => { const [a, b] = ready(k); return `<button data-goal="${k}" aria-pressed="${k === g}"><b>${v.n}</b><span>${a} of ${b} ready</span><i style="width:${a / b * 100}%"></i></button>`; }).join('')}</div></section></div>
 <div class="wrap two"><section><h2>${x.n}</h2><p>${x.say}</p><p class="big2" role="status">${r === n ? 'You have every skill for this. Go and do it.' : `${r} of ${n} skills ready`}</p><ul class="steps">${Object.entries(x.need).map(([k, v]) => row(k, v)).join('')}</ul>
 <div class="row">${first ? `<button class="go" data-skill="${first[0]}">${lv(first[0]) ? 'Practise' : 'Check'} the next one</button>` : ''}${mine ? '<button class="alt" data-ungoal>Go back to practice by stage</button>' : `<button class="alt" data-setgoal="${g}">Make this my daily practice</button>`}</div>${mine ? '<p class="soft">Your daily practice is built from what this goal still needs.</p>' : ''}</section>
-<section><h2>You also need</h2><ul class="why">${x.also.map(t => `<li>${t}</li>`).join('')}</ul><h2 style="margin-top:20px">The three levels</h2><ul class="why"><li><b>Can do it.</b> You did it, slowly or with slips. This is as far as a tick goes.</li><li><b>Smooth.</b> Three goes in a row, at a fair speed, with no long pause.</li><li><b>Automatic.</b> Fast, and on three different days. That shows it has stayed with you.</li></ul><p class="soft">The speeds are a sensible guess, not a rule from a school. If one feels wrong for you, say so.</p>
+<section><h2>You also need</h2><ul class="why">${x.also.map(t => `<li>${t}</li>`).join('')}</ul><h2 style="margin-top:20px">Ear and music skills for this</h2><ul class="steps">${Object.entries(MUSIC[g]).map(([k, need]) => { const l = A.S.skills['m-' + k]?.lv || 0; return `<li class="tl sk"><div><b>${DRILLS[k].n}</b><span class="soft">${LEVELS[l]}${l >= need ? '. Ready' : '. Needs: ' + LEVELS[need].toLowerCase()}</span></div>${bar(l, need)}<button class="open" data-mdrill="${k}" aria-label="Open ${DRILLS[k].n}">Open</button></li>`; }).join('')}</ul><h2 style="margin-top:20px">The three levels</h2><ul class="why"><li><b>Can do it.</b> You did it, slowly or with slips. This is as far as a tick goes.</li><li><b>Smooth.</b> Three goes in a row, at a fair speed, with no long pause.</li><li><b>Automatic.</b> Fast, and on three different days. That shows it has stayed with you.</li></ul><p class="soft">The speeds are a sensible guess, not a rule from a school. If one feels wrong for you, say so.</p>
 <h2 style="margin-top:20px">Your other skills</h2><ul class="steps">${Object.keys(skills()).filter(k => !x.need[k]).map(k => row(k)).join('')}</ul></section></div>`;
   }
 

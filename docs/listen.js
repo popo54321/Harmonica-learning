@@ -4,7 +4,7 @@
 export const SIZE = 8192;
 
 // In-place FFT (radix 2). re and im are Float64Arrays whose length is a power of two.
-function fft(re, im) {
+export function fft(re, im) {
   const n = re.length;
   for (let i = 1, j = 0; i < n; i++) {
     let bit = n >> 1;

@@ -1,10 +1,10 @@
 // The train picture for each harmonica, drawn as SVG.
-const N=n=>[...Array(n).keys()],R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`,S=(d,s,w,e='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
-const G=(id,...s)=>`<linearGradient id="${id}" x2="0" y2="1">${s.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-const T=(x,y,t,f,s=22)=>`<text x="${x}" y="${y}" fill="${f}" font-size="${s}" text-anchor="middle" font-family="Rokkitt,Georgia,serif" font-weight="800">${t}</text>`;
-const wheel=(x,y,r,a,b)=>C(x,y,r,a)+C(x,y,r*.62,b)+C(x,y,r*.22,a);
-const spoke=(x,y,r,a,b)=>C(x,y,r,a)+C(x,y,r*.8,b)+N(4).map(i=>S(`M${x-r*.8*Math.cos(i*.785)} ${y-r*.8*Math.sin(i*.785)}L${x+r*.8*Math.cos(i*.785)} ${y+r*.8*Math.sin(i*.785)}`,a,r*.13)).join('')+C(x,y,r*.25,a);
-const svg=(label,body)=>`<svg viewBox="0 0 800 430" role="img" aria-label="${label}">${body}</svg>`;
+export const N=n=>[...Array(n).keys()],R=(x,y,w,h,f,r=0,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${e}/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`,S=(d,s,w,e='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+export const G=(id,...s)=>`<linearGradient id="${id}" x2="0" y2="1">${s.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+export const T=(x,y,t,f,s=22)=>`<text x="${x}" y="${y}" fill="${f}" font-size="${s}" text-anchor="middle" font-family="Rokkitt,Georgia,serif" font-weight="800">${t}</text>`;
+export const wheel=(x,y,r,a,b)=>C(x,y,r,a)+C(x,y,r*.62,b)+C(x,y,r*.22,a);
+export const spoke=(x,y,r,a,b)=>C(x,y,r,a)+C(x,y,r*.8,b)+N(4).map(i=>S(`M${x-r*.8*Math.cos(i*.785)} ${y-r*.8*Math.sin(i*.785)}L${x+r*.8*Math.cos(i*.785)} ${y+r*.8*Math.sin(i*.785)}`,a,r*.13)).join('')+C(x,y,r*.25,a);
+export const svg=(label,body)=>`<svg viewBox="0 0 800 430" role="img" aria-label="${label}">${body}</svg>`;
 // the first design: a small red engine pulling a chrome harmonica over a bridge at sunset
 const diatonic=()=>{const N=10,P=450/N,W=P-11,w=[...Array(N)].map((_,i)=>`<rect x="${226+i*P}" y="196" width="${W}" height="34" rx="2" fill="#ffd48a"/><rect x="${226+i*P}" y="196" width="${W}" height="9" fill="#f2a95c"/>`).join('');
 const wheels=[250,310,370,560,620,680].map(x=>`<circle cx="${x}" cy="283" r="17" fill="#0a2d34"/><circle cx="${x}" cy="283" r="7" fill="#93a7aa"/>`).join('');
