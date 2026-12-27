@@ -8,6 +8,14 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Always light
+- **Asked for:** Po doesn't like dark mode in apps he only opens for a few minutes; he wants them "warm and gentle to the eyes", not bright. For this app: "yes, just make it always light."
+- **Changed:** the app no longer turns dark when the phone is in dark mode. The plain white page behind the text is now a warm cream in Diatonic, Chromatic and Music.
+- **Removed, and why:** the dark colours, because Po asked for light only.
+- **Kept as it was:** the coloured top bars, the trains, and the big listening display, which stays dark as Po last saw it.
+- **Decisions:** cream instead of white is the AI's choice, from Po's words "not bright light". Each section has its own slightly different cream.
+- **Checked:** 61 tests and 29 browser checks, with a new one of each that fails if the app turns dark again; looked at each section on a phone-sized screen set to dark, and one on a computer-sized screen. **Not checked:** a real phone.
+
 ### 2026-12-27: Music, a third section beside Diatonic and Chromatic
 - **Asked for:** "try to find the key and try to find the chord to jam, or find the key, bass key of the song"; "it deserves another section, not just in chromatic and diatonic, but basically music theory and learn to understand music session with the practice."
 - **Added:** a Music button at the top with its own colours, station picture and bottom bar. In it: ten short lessons from zero (sharps and flats, home, major and minor, numbers, chords, bass, finding the key, choosing the harmonica, common chord patterns, joining a song you don't know); "Find the key of a song", which listens to a song and suggests its key, chords and harmonica, and can hide its answer until the player has guessed; the chords in each key, to hear; seven ear exercises with three levels each; a band that plays in a secret key to jam with.
