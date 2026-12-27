@@ -12,6 +12,7 @@ Everything that has happened in this project: what was asked, decided, added, ch
 - **Asked for:** a checklist and training guide for a Special 20 harmonica in C, as a web app, with a plan first.
 - **Added:** `design/look.html`, showing a first day, a half-way point and a practice in progress, on phone and computer; this report; `CLAUDE.md`.
 - **Changed:** the plan moved away from mainly blues, because Po wants Thai songs, folk, pop and classical.
+- **Added after more requests the same day:** a note and a checker for songs that don't work on a C harmonica; five stages and a hole map for the Discovery 48; a guide to taking a harmonica on a trip. Ear work now starts with real songs, because Po can already work songs out slowly.
 - **Removed, and why:** nothing.
 - **Kept as it was:** the six stages.
 - **Decisions:** see the table below.
@@ -21,7 +22,7 @@ Everything that has happened in this project: what was asked, decided, added, ch
 ## Decisions
 | Date | Decision | Who | Why | Source | Still in force? |
 |---|---|---|---|---|---|
-| 2026-12-27 | Special 20 first, Discovery 48 later | Po | Wants to learn the Special 20 first | Project chat | Yes |
+| 2026-12-27 | Special 20 first, with its own learning section for the Discovery 48 | Po | Wants to learn the Special 20 first, and to play chromatic too | "also build a learning section for chromatic too" | Yes |
 | 2026-12-27 | A web app, planned before building | Po | Reason not recorded | "I want it as web app by the way. Aslo plan first" | Yes |
 | 2026-12-27 | Six stages, each passed by a test and none locked | Po said yes to the plan; order and pass marks proposed by the AI | Clean notes must come before tricks | Project chat | Yes |
 | 2026-12-27 | Practice length is the AI's choice: 20 minutes a day | Po left it open | Reason not recorded | "Up to you" | Yes |
@@ -29,6 +30,8 @@ Everything that has happened in this project: what was asked, decided, added, ch
 | 2026-12-27 | The app listens and shows which hole was played | Po | Wrong holes are his main problem | Project chat | Yes |
 | 2026-12-27 | Buy harmonicas in A, D and G from stage 4 | Po | One harmonica can't comfortably cover every key | Project chat | Yes |
 | 2026-12-27 | Public hosting on GitHub Pages; progress stays on the device, with a backup button | Po | Free, and progress stays private | Project chat | Yes |
+
+| 2026-12-27 | A travel guide for quiet playing, not for travelling musicians | Po | For quiet time on trips | "This is just to bring on travel to play on a quiet time" | Yes |
 
 ## Removed or reverted
 | What | When | Why | Source |
