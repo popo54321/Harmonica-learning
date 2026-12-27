@@ -6,7 +6,7 @@ import { analyse } from './listen.js';
 
 import { DRILLS } from './theory.js';
 // which exercises from the Music section each goal leans on
-const MUSIC = { anyone: { jam: 2, harp: 2, bass: 2 }, pop: { home: 1, harp: 1 }, folk: { home: 1, mood: 1 }, blues: { bass: 1, harp: 2 }, classical: { mood: 1 }, ear: { home: 2, steps: 2 }, riffs: { home: 1, steps: 1 }, tune: { home: 1, mood: 1, names: 1 } };
+const MUSIC = { anyone: { jam: 2, harp: 2, bass: 2 }, pop: { home: 1, harp: 1 }, folk: { home: 1, mood: 1 }, blues: { bass: 1, harp: 2 }, classical: { mood: 1 }, ear: { home: 2, steps: 2 }, riffs: { home: 1, steps: 1, scale: 1 }, tune: { home: 1, mood: 1, names: 1 } };
 
 export function goalsUI(A) {
   const { $, esc } = A; let picked = null, K = null, buf = new Float32Array(4096);

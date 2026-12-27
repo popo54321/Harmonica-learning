@@ -8,6 +8,21 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Scales of the world, linked to the key pickers
+- **Asked for:** "can we teach the scale of each type of music? Not just the normal scale, but also those folk and exotic scale"; "like Arabic, Egyptian scale. I told you I want every kind of exotic or weird scale"; "we add it to the instrument pick that we already made to like which key good for what."
+- **Added:** a Scales page in Music with 59 scales, sorted into 23 kinds of music. Each scale can be heard, shows its holes on both harmonicas, says which harmonica to pick up for any home note, and can be played with the app listening. A lesson on what a scale is, and an exercise to tell scales apart by ear. The key picker in both modes now lists the scales that suit each key, and the music guide lists the scales of each music. Eleven new kinds of music in the guide and the travel page: jazz, Arabic and Egyptian, Turkish, Persian, Jewish and klezmer, Eastern European and Balkan, Spanish and flamenco, Indian, Ethiopian, Indonesian, Andean and Brazilian.
+- **Changed:** the Thai text no longer says that Thai instruments use seven equal steps. Researchers disagree: https://journal.iftawm.org/previous/vol4no2/garzoli/
+- **Removed, and why:** nothing. **Kept as it was:** the key picker's table and the music buttons.
+- **Decisions:**
+  - Holes are worked out from the notes, not typed in, so each scale is right in all twelve keys and a test can check it.
+  - Notes that sit between two harmonica notes are marked. ½ means bend halfway, and ≈ means the nearest note. The real tuning can be heard next to it.
+  - The “Egyptian” five-note scale is included, with a note that the name comes from Western scale books and that songs from Egypt mostly use the Arabic scales.
+  - Blues scales start from 2↓ first, because players do, even where another hole needs fewer bends.
+  - The usual home notes, moods and "used for" lines are the AI's judgement where the sources below don't give them.
+- **Sources:** scale lists https://en.wikipedia.org/wiki/List_of_musical_scales_and_modes ; Arabic https://en.wikipedia.org/wiki/Arabic_maqam , https://tuning.ableton.com/arabic-maqam/maqam-guide , https://ftp.maqamworld.com/en/maqam/huzam.php ; Turkish https://en.wikipedia.org/wiki/Turkish_makam ; Persian https://soundbench.net/persian-dastgah-guide/ , https://fis-iran.org/ebook/persian-system-of-modes/ ; Ethiopian https://music-of-ethiopia.pubpub.org/pub/v1v1u0fy ; Japanese https://www.musicnotes.com/blog/japanese-scales-in-music-theory/ ; Okinawan https://en.wikipedia.org/wiki/Okinawan_music ; Isan https://en.wikipedia.org/wiki/Khaen ; Indian https://ragajunglism.org/ragas/ ; klezmer https://klezmershack.com/articles/horowitz/horowitz.klezmodes.html ; Irish https://www.oocities.org/soho/canvas/9199/modes.html ; Indonesian https://en.wikipedia.org/wiki/Pelog ; Brazilian https://en.wikipedia.org/wiki/Escala_nordestina
+- **Checked:** 68 tests, including every hole of every scale from every start, and 32 browser checks at phone and computer sizes, with computer-made sound. **Not checked:** a real harmonica, and players of these traditions haven't reviewed it. Pelog, slendro and Istrian are rough, because no fixed tuning exists.
+- **Next:** adjust from what Po finds.
+
 ### 2026-12-27: Music, a third section beside Diatonic and Chromatic
 - **Asked for:** "try to find the key and try to find the chord to jam, or find the key, bass key of the song"; "it deserves another section, not just in chromatic and diatonic, but basically music theory and learn to understand music session with the practice."
 - **Added:** a Music button at the top with its own colours, station picture and bottom bar. In it: ten short lessons from zero (sharps and flats, home, major and minor, numbers, chords, bass, finding the key, choosing the harmonica, common chord patterns, joining a song you don't know); "Find the key of a song", which listens to a song and suggests its key, chords and harmonica, and can hide its answer until the player has guessed; the chords in each key, to hear; seven ear exercises with three levels each; a band that plays in a secret key to jam with.
