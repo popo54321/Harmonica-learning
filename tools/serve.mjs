@@ -1,0 +1,5 @@
+// A small local web server for trying and testing the app: node tools/serve.mjs, then open http://localhost:8080/
+import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {extname,join,normalize} from 'node:path';import {pathToFileURL} from 'node:url';
+const TYPE={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
+export const serve=(dir,port=0)=>new Promise(done=>{const s=createServer(async(q,r)=>{let p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname));if(p.endsWith('/'))p+='index.html';try{const b=await readFile(join(dir,p));r.writeHead(200,{'content-type':TYPE[extname(p)]||'text/plain','cache-control':'max-age=600'});r.end(b)}catch{r.writeHead(404);r.end('Not found')}});s.listen(port,'127.0.0.1',()=>done(s))});
+if(import.meta.url==pathToFileURL(process.argv[1]).href){await serve(new URL('../docs',import.meta.url).pathname,8080);console.log('http://localhost:8080/')}

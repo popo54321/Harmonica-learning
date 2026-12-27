@@ -4,9 +4,19 @@ Everything that has happened in this project: what was asked, decided, added, ch
 **Every pull request or push updates this file.** Never guess a reason: write "reason not recorded".
 
 ## Where it stands now
-27 December 2026: a clickable preview of the look is in `design/look.html`, waiting for Po's yes. The app itself is not built.
+27 December 2026: the app is built in `docs/`, with every stage of both harmonicas. It is not live yet: GitHub Pages has to be switched on by Po. Po is choosing between three pairs of train pictures.
 
 ## Latest changes
+
+### 2026-12-27: The real app, and three pairs of trains
+- **Asked for:** "Okay build it." Then: "Can you change the whole train design? Two train should now look the same with just different holes amount give me some desing prototype first".
+- **Added:** the app in `docs/`: daily practice for all 11 stages, listening through the microphone, tests that mark themselves with an undo, progress saved on the device, backup and load, use without internet, home screen icons, automatic updates. Three pairs of train designs in `design/trains.html`, drawn by `design/trains.mjs`. Tests in `tests/`.
+- **Changed:** the on-screen chromatic is now gold and burgundy with round holes and a slide button, and each harmonica has its own page colours, because the fault Po saw in the trains was in the hole pictures too.
+- **Removed, and why:** the old train picture, because both harmonicas shared it; the preview bar, which was only for the preview.
+- **Kept as it was:** lessons, stages, tests and tools from the approved preview.
+- **Decisions:** "now look the same" was read as "not look the same", because the two old trains were the same drawing. Pair 1 is in the app until Po chooses, because it is the one recommended. All stages were built together, not stage 1 alone, because their content was already written for the preview. The daily practice plans are the AI's judgement. Clean time only counts while one note sounds. There are no streaks or reminders.
+- **Checked:** 28 tests of the note finding, content and saving, and 15 checks of the whole app in a browser with computer-made harmonica sounds, at 360, 390 and 1280 px, light and dark. **Not checked:** a real harmonica, a real phone, Safari, the live address.
+- **Next:** Po switches on GitHub Pages and picks the trains, then tries it with his harmonica.
 
 ### 2026-12-27: Two separate modes, a key guide and music by country
 - **Asked for:** how each key differs and which to bring for each kind of music; folk split into Celtic, Irish, Thai, Chinese, Japanese and so on; diatonic and chromatic as separate modes, "each one have it own whole stuff".
