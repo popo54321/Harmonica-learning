@@ -8,6 +8,15 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Tests section with its own tools, and a first-song lesson
+- **Asked for:** "Any test that need external tools made toold for it and have test section"; a place to write song names; teaching on what to play for a song and how to pick one.
+- **Added:** a Tests tab with one test for each stage; tools inside the app that call notes, name notes, play phrases and tracks, keep the beat and the time, and hold a song list; a Practise button on checklist steps that need a tool; the lesson "Your first song".
+- **Changed:** the Harmonica tab is now called Holes, so six tabs fit on a phone. Joining a jam became its own checklist step, because the app can't test it.
+- **Removed, and why:** nothing. **Kept as it was:** the look and the stages.
+- **Decisions:** what counts as knowing a song (the tune once through from memory) is the AI's judgement.
+- **Checked:** every tool opened and run in a browser. **Not checked:** a real phone or real harmonica. Notes are marked by hand until listening is built.
+- **Next:** Po's yes to the look.
+
 ### 2026-12-27: Any key, and songs that get harder
 - **Asked for:** "Generic name and key and on the song that practice did it slowly change as level climb?"
 - **Added:** a choice of 12 harmonica keys that changes the note names, sounds, chords, backing tracks and song check; songs for every stage, with their holes and speed.
