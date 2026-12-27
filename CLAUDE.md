@@ -17,6 +17,6 @@ The full guide is `PO-WORKING-GUIDE.md` in the private repository `popo54321/cen
 
 - Use hole numbers with arrows (4↑ blow, 4↓ draw), never five-line music.
 - Do not print the tune or words of a song that is still in copyright. Teach it by ear.
-- The app is `docs/`, plain files with no build step. `content.js` holds all the teaching; `app.js` the screens; `listen.js` the note finding; `store.js` the saved progress.
+- The app is `docs/`, plain files with no build step. `content.js` holds all the teaching; `app.js` the screens; `listen.js` the note finding; `meter.js` the big listening display; `store.js` the saved progress.
 - Checklist ids in `content.js` (`IDS`) are what saved progress points at. Never rename, reuse or reorder them. A new step gets a new id.
 - After any change in `docs/`, run `npm run release`, then `npm test`, and `npm run browser` (needs Playwright). Without the first, people keep the old offline copy.

@@ -1,5 +1,6 @@
 import {STAGES,CHROM,SONGS,CSONGS,IDS,PLANS,LESS,MUSIC,CMUS,HELP,KEYD} from './content.js';
 import {TRAIN} from './trains.js';
+import {follow,steps,reached,paint,offBy,CLOSE} from './meter.js';
 import {places,label} from './notes.js';
 import {analyse,judge,steady,SIZE} from './listen.js';
 import {load,save,exportText,importText} from './store.js';
@@ -87,8 +88,10 @@ async function micOn(){
  catch(e){return say(e.name=='NotFoundError'?'No microphone was found on this device.':'The microphone is blocked. Allow it in your browser’s settings for this page, then try again. You can still mark notes yourself.')}
  const a=audio();mic.an=a.createAnalyser();mic.an.fftSize=SIZE;mic.src=a.createMediaStreamSource(mic.stream);mic.src.connect(mic.an);
  mic.stream.getAudioTracks()[0].addEventListener('ended',()=>{if(mic.on){micOff();say('Listening stopped.')}});
- mic.on=true;mic.steady=steady();mic.used='';mic.timer=setInterval(look,60);draw()}
-function micOff(){clearInterval(mic.timer);mic.stream?.getTracks().forEach(t=>t.stop());mic.src?.disconnect();Object.assign(mic,{on:false,stream:null,an:null,src:null});draw()}
+ mic.on=true;scrollTo(0,0);wake();Object.assign(now,{big:'',trail:[],top:null,quiet:true});now.f.reset();mic.steady=steady();mic.used='';mic.timer=setInterval(look,60);draw()}
+// keep the screen on while listening, because nobody touches it while playing
+async function wake(){try{mic.lock=await navigator.wakeLock?.request('screen');if(!mic.on)mic.lock?.release()}catch{}}
+function micOff(){mic.lock?.release?.().catch?.(()=>{});mic.lock=null;clearInterval(mic.timer);mic.stream?.getTracks().forEach(t=>t.stop());mic.src?.disconnect();Object.assign(mic,{on:false,stream:null,an:null,src:null});draw()}
 const want=t=>notes(t).map(midi);
 function target(){if(view=='practice')return want(plan()[step][3][pos]);if(view=='tool'){if(X.t.k=='hold'&&!X.t.t.includes('14'))return want(X.t.t);if(X.t.k=='deck'&&hears(X.t)&&X.items[X.at])return X.items[X.at].n.map(midi)}return null}
 const hears=t=>t.k=='deck'&&['Clean','Smooth','Found it'].includes(t.yes);
@@ -98,28 +101,65 @@ function look(){
  if(ac.currentTime<quiet+.35||met||back){heardBox('The app is making a sound, so it isn’t listening.');mic.steady=steady();return}
  mic.an.getFloatTimeDomainData(mic.buf);P=places(inst,off());
  const h=analyse(mic.buf,ac.sampleRate,P),st=mic.steady(h),w=target();
- if(!h){if(st.count>=2)mic.used='';if(st.count==12)heardBox('Listening. Play a note.');lit([],[]);return}
+ if(!h){if(st.count>=2)mic.used='';if(st.count==5&&!now.quiet){now.quiet=true;// the last looks catch the note breaking off, so show the ones before
+  const x=now.hist.at(-5)||now.hist[0];if(x)Object.assign(now,x);now.trail=now.trail.slice(0,-4);now.f.reset();meter()}return}
+ if(now.quiet){now.quiet=false;now.trail=[];now.hist=[];now.raw=[];now.skip=2}
+ if(now.skip-->0)return; // the first looks are half silence
+ // the big display follows every look; marking further down waits until the note is steady
+ const aim=w&&w.length==1?aimed(w[0]):null,was=now.top;now.raw=[...now.raw,h.midi+h.cents/100].slice(-3);const pitch=[...now.raw].sort((a,b)=>a-b)[now.raw.length>>1];
+ if(h.also.length){if(st.count>=3){const all=[h.midi,...h.also],dir=['↓','↑'].find(d=>all.every(m=>P.some(y=>y.midi==m&&!y.bend&&y.dir==d)))||'↑',ok=!!w&&judge(h,w)=='clean';
+   const spots=all.map(m=>P.find(x=>x.midi==m&&!x.bend&&x.dir==dir)?.hole).filter(Boolean).sort((a,b)=>a-b);
+   now.trail=[];now.top=null;now.f.reset();
+   Object.assign(now,{big:spots.join(' + ')+dir,k:ok?'good':'warn',t:ok?'That’s the chord':`Holes ${spots.join(' and ')} are both sounding`,s:ok?'':'Make your lip opening smaller, then aim for the middle of one hole.'});
+   lit(ok?spots:[],ok?[]:spots)}}
+ else{const top=now.f.at(pitch,P,aim),list=steps(top,P),g=reached(pitch,list),twin=P.filter(x=>x.midi==top.midi&&!x.bend&&x.dir!=top.dir||x.midi==top.midi&&!x.bend&&x.hole!=top.hole);
+  if(!was||was.hole!=top.hole||was.dir!=top.dir||!!was.slide!=!!top.slide)now.trail=[];
+  now.top=top;now.trail.push(pitch);if(now.trail.length>80)now.trail.shift();
+  const sl=x=>x.slide?' with the slide in':'',nn=x=>nm(name(x.midi)),mine=aim&&aim.hole==top.hole&&aim.dir==top.dir&&!!aim.slide==!!top.slide;
+  const free=!aim&&!top.slide&&g.on==list[0]&&list.length==1&&twin.length?twin[0]:null;
+  now.big=(g.on?label(g.on):label(top)).replace(/ with.*/,'')+(free&&!free.slide?' or '+label(free):'');now.slide=!!top.slide;
+  const near=list.reduce((a,x)=>Math.abs(x.midi-pitch)<Math.abs(a.midi-pitch)?x:a);
+  const goal=now.goal=mine?aim:list.find(x=>label(x)==now.pick)||near;
+  now.off=pitch-goal.midi;
+  if(w&&!mine&&!(g.on&&w.includes(g.on.midi))){now.k='warn';now.t=w.length>1?'That’s one hole. Play all three together.':'Wrong note';now.s=w.length>1?'':hint(top.midi,w)}
+  else{const words=offBy(now.off,goal.bend);
+   if(Math.abs(now.off)<=CLOSE){now.k='good';now.t=words;now.s=label(goal)+', '+nn(goal)+'. One clean note.'}
+   else{now.k='aim';if(now.t.split(',')[0]!=words.split(',')[0]||st.count%4==0||now.quiet)now.t=words;now.s=(goal.bend?now.off<0?'Let the note rise to ':'Keep bending down to ':now.off<0?'Relax your mouth. Aim for ':'Aim for ')+label(goal)+', '+nn(goal)+'.'}}
+  lit(now.k=='warn'?[]:[top.hole],now.k=='warn'?[top.hole]:[])}
+ now.hist=[...now.hist,(({big,k,t,s,off,goal,slide,top})=>({big,k,t,s,off,goal,slide,top}))(now)].slice(-6);
+ meter();
  if(!st.sure)return;
- const v=w?judge(h,w):h.also.length?'double':'clean',all=[h.midi,...h.also].sort((a,b)=>a-b);
- const mainAt=P.filter(x=>x.midi==h.midi&&!x.bend),dirs=mainAt.filter(x=>all.every(m=>P.some(y=>y.midi==m&&!y.bend&&y.dir==x.dir)))[0]?.dir;
- const spots=all.map(m=>P.find(x=>x.midi==m&&!x.bend&&x.dir==dirs)?.hole).filter(Boolean);
- const nn=nm(name(h.midi)),c=Math.round(h.cents),tune=Math.abs(c)<20?'':c>0?' A little too high.':' A little too low.';
- const isBend=where(h.midi)[0]?.includes('′');
- if(all.length>1&&v!='clean')heardBox(`Holes ${spots.join(' and ')} are both sounding`,'Make your lip opening smaller, then aim for the middle of one hole.','warn');
- else if(all.length>1)heardBox('That’s the chord','','good');
- else if(w&&v=='wrong')heardBox(`You played ${where(h.midi).join(' or ')||nn}`,hint(h.midi,w),'warn');
- else heardBox(`${w&&view!='tools'?(view=='practice'?plan()[step][3][pos].replace('*',' with the slide in'):X.t.k=='hold'?X.t.t:X.items[X.at].a||X.items[X.at].b+(X.items[X.at].s=='with the slide in'?' with the slide in':'')):where(h.midi).join(' or ')||nn}, one clean note`,nn+'.'+(isBend||mic.showTune?tune:''),'good');
- lit(mainAt.filter(x=>!dirs||x.dir==dirs).map(x=>x.hole),v=='clean'?[]:all.length>1?spots.filter(x=>!w||!P.some(y=>y.hole==x&&y.dir==dirs&&w.includes(y.midi))):[]);
+ const v=w?judge(h,w):h.also.length?'double':'clean';
  // move on, once for each note played
- if(view=='tool'&&X.t.k=='hold'){if(v=='clean'){X.held+=.06;const e=$('#held');if(e){e.style.width=Math.min(100,X.held/X.t.sec*100)+'%'}if(X.held>=X.t.sec&&!X.good){X.good=true;draw()}}else if(!X.good){X.held=0;const e=$('#held');if(e)e.style.width='0'}return}
+ const inTune=v=='clean'&&(!aim?.bend||Math.abs(now.off)<=CLOSE);
+ if(view=='tool'&&X.t.k=='hold'){const bar=()=>{const e=$('#held');if(e)e.style.width=Math.min(100,X.held/X.t.sec*100)+'%'};
+  if(inTune){X.held+=.06;bar();if(X.held>=X.t.sec&&!X.good){X.good=true;draw()}}
+  else if(v!='clean'&&!X.good){X.held=0;bar()}return} // a bend that is a little off only pauses the bar
  if(!w||mic.used==st.key)return;
- if(v=='clean'){mic.used=st.key;if(view=='practice'){pos=(pos+1)%plan()[step][3].length;tabs()}else mark(1)}
+ if(v=='clean'&&!inTune)return;
+ if(v=='clean'){mic.used=st.key;if(view=='practice'){pos=(pos+1)%plan()[step][3].length;tabs();meter()}else mark(1)}
  else if(view=='tool'&&isTest()&&st.count>=9){mic.used=st.key;mark(0)}
 }
 function hint(m,w){const a=P.find(x=>x.midi==m&&!x.bend),b=P.find(x=>x.midi==w[0]);if(!a||!b)return 'Try again, slowly.';if(a.hole==b.hole&&a.dir!=b.dir)return b.dir=='↑'?'Right hole. Blow instead of drawing.':'Right hole. Draw instead of blowing.';if(a.hole==b.hole&&!!a.slide!=!!b.slide)return b.slide?'Press the slide in.':'Let the slide go.';if(b.bend&&a.hole==b.hole)return 'Right hole. Bend it lower.';if(Math.abs(a.hole-b.hole)>4)return 'Try again, slowly.';return a.hole<b.hole?'Move to a higher hole number.':a.hole>b.hole?'Move to a lower hole number.':'Try again, slowly.'}
-function heardBox(t,s='',k=''){const e=$('#heard');if(!e)return;const x=t+'|'+s+k;if(e.dataset.x==x)return;e.dataset.x=x;e.className='say '+k;e.innerHTML='<b></b><span></span>';e.firstChild.textContent=t;e.lastChild.textContent=s}
+// ---- the big display
+const now={f:follow(),trail:[],top:null,big:'',k:'',t:'',s:'',slide:false,quiet:true,pick:'',goal:null,off:0,hist:[],raw:[],skip:0};
+const aimed=m=>{const t=view=='practice'?plan()[step][3][pos]:X.t.k=='hold'?X.t.t:'',x=t.match(/^(\d+)([↑↓])/)||(view=='tool'&&X.t.k=='deck'&&(X.items[X.at].b+' '+(X.items[X.at].a||'')).match(/(\d+)([↑↓])/));return x&&P.find(y=>y.midi==m&&y.hole==x[1]&&y.dir==x[2])||P.find(y=>y.midi==m&&!y.bend)||P.find(y=>y.midi==m)};
+// the spirit level: middle is in tune, left is too low, right is too high
+function level(){const g=now.top&&now.goal,b=$('#bubble');$('#level').classList.toggle('off',!g);if(!g)return;b.style.left=50+Math.max(-1,Math.min(1,now.off))*44+'%';put($('#lgoal'),label(g).replace(' with the',',')+', '+nm(name(g.midi)));put($('#llow'),g.bend?'Too far':'Too low');put($('#lhigh'),g.bend?'Not far enough':'Too high')}
+function picks(list){const e=$('#mpick'),free=!target()&&list.length>1,k=free?list.map(label).join()+now.pick:'';if(e.dataset.k==k)return;e.dataset.k=k;e.innerHTML=free?'<span>Aim for</span>'+['',...list.map(label)].map(x=>`<button data-pick="${x}" aria-pressed="${(list.some(y=>label(y)==now.pick)?now.pick:'')==x}">${x||'Nearest'}</button>`).join(''):''}
+function put(e,t){if(e.textContent!=t)e.textContent=t}
+function meter(){const e=$('#meter');if(!e)return;const none=!now.big;e.className='meter '+(none?'':now.k)+(now.quiet?' rest':'');
+ put($('#mhole'),none?'♪':now.big);$('#mhole').classList.toggle('long',now.big.length>4);
+ put($('#heard b'),none?'Listening':now.quiet?'Your last note':now.t);put($('#heard span'),none?'Play a note.':now.quiet?now.t+(now.s?'. '+now.s:''):now.s);
+ let aim=null;try{const w=target();aim=w&&w.length==1?aimed(w[0]):null}catch{}
+ const a=$('#maim');a.hidden=!(aim||target()?.length>1);if(!a.hidden)put(a.lastChild,view=='practice'?plan()[step][3][pos].replace('*',' slide in'):X.t.k=='hold'?X.t.t:X.items[X.at].a&&X.items[X.at].b=='?'?'?':X.items[X.at].b+(X.items[X.at].s=='with the slide in'?' slide in':''));
+ const top=now.top||(aim&&P.find(x=>x.hole==aim.hole&&x.dir==aim.dir&&!!x.slide==!!aim.slide&&!x.bend)),list=top&&P.length?steps(top,P):[];
+ level();picks(list);paint($('#mline'),now.trail,list,aim,list.map(x=>nm(name(x.midi))))}
+function heardBox(t,s=''){if(!$('#meter'))return;Object.assign(now,{big:'',trail:[],top:null,quiet:true});meter();put($('#heard b'),t);put($('#heard span'),s)}
+function putMeter(){const e=document.createElement('section');e.id='meter';e.className='meter';e.setAttribute('aria-label','What the app hears');e.innerHTML='<div class="mnow"><strong id="mhole" aria-hidden="true"></strong><div id="heard" role="status"><b></b><span></span></div></div><div class="mside"><div id="maim" hidden><small>Play</small><strong></strong></div><button data-mic>Stop</button></div><div id="level" class="off" aria-hidden="true"><div class="ends"><span id="llow">Too low</span><b id="lgoal">Level</b><span id="lhigh">Too high</span></div><div class="tube"><i></i><i></i><i></i><i></i><u></u><em id="bubble"></em></div></div><canvas id="mline" role="img" aria-label="A line that shows how high your note is, with the notes this hole can bend to"></canvas><div id="mpick"></div>';$('#app .wrap').prepend(e);if(!P.length)P=places(inst,off());meter()}
+window.addEventListener('resize',()=>mic.on&&meter());document.fonts?.ready.then(()=>meter());
 function lit(on,bad){if(view=='harmonica'||view=='today')return;const q=on+'|'+bad;if(mic.last==q)return;mic.last=q;document.querySelectorAll('.harp button').forEach(b=>{const h=+(b.dataset.h||b.dataset.ch);b.classList.toggle('on',on.includes(h)&&!bad.includes(h));b.classList.toggle('bad',bad.includes(h))})}
-const micBox=(say0='The app can hear you play, name the hole and tell you if two notes sound. The sound never leaves this device.')=>{mic.last=null;return `<div class="mic"><button class="${mic.on?'alt':'go'}" data-mic>${mic.on?'Stop listening':'Listen to me play'}</button></div><div class="say" id="heard" role="status"><b>${mic.on?'Listening. Play a note.':'Not listening'}</b><span>${mic.on?'':say0}</span></div>`};
+const micBox=(say0='The app can hear you play, name the hole, tell you if two notes sound, and show how far off you are on a level. 100% of a step is the distance to the very next note. The sound never leaves this device.')=>{mic.last=null;return mic.on?'':`<div class="mic"><button class="go" data-mic>Listen to me play</button></div><div class="say" id="heard"><b>Not listening</b><span>${say0}</span></div>`};
 const holesNow=t=>(t.match(/^\d+/)[0].replace('10','X').split('')).map(x=>x=='X'?10:+x);
 const tabHoles=t=>inst=='c'&&!/^123/.test(t)?[parseInt(t)]:holesNow(t);
 const tabs=()=>document.querySelectorAll('.tab span').forEach((e,i)=>e.classList.toggle('now',i==pos));
@@ -198,7 +238,7 @@ function pad(){const h=sel,b=BEND[h]||[];return harp([h])+`<div class="play"><bu
 let route0='';
 const hashOf=v=>v=='tool'?'tool-'+X.id:v=='lesson'?'lesson-'+les:v;
 function draw(){const a=document.activeElement,k=a&&app.contains(a)?(a.id?'#'+a.id:Object.keys(a.dataset)[0]?`[data-${Object.keys(a.dataset)[0]}="${a.dataset[Object.keys(a.dataset)[0]]}"]`:''):'';
-document.documentElement.dataset.mode=inst;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inst==inst));app.innerHTML=V[view]();document.querySelectorAll('#nav button').forEach(b=>b.dataset.go==view||view=='practice'&&b.dataset.go=='today'||view=='lesson'&&b.dataset.go=='learn'||view=='tool'&&b.dataset.go==X.from?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#live').hidden=!mic.on;if(k)try{$(k)?.focus({preventScroll:true})}catch{}}
+document.documentElement.dataset.mode=inst;document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inst==inst));app.innerHTML=V[view]();if(mic.on&&['practice','tool','tools'].includes(view))putMeter();document.querySelectorAll('#nav button').forEach(b=>b.dataset.go==view||view=='practice'&&b.dataset.go=='today'||view=='lesson'&&b.dataset.go=='learn'||view=='tool'&&b.dataset.go==X.from?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('#live').hidden=!mic.on||!!$('#meter');if(k)try{$(k)?.focus({preventScroll:true})}catch{}}
 function show1(v){stopAll();view=v;pos=0;mic.used='';route0=hashOf(v);draw();scrollTo(0,0)}
 function go(v){view=v;const h=hashOf(v);show1(v);if(location.hash.slice(1)!=h)location.hash=h}
 function setMode(m){if(m==inst)return;stopAll();S.key[inst]=key;inst=m;key=S.key[m];open=null;slide=false;songNotes=ex();keep()}
@@ -218,6 +258,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if('toast'in d){$('#toast').hidden=true;toastDo?.()}
  else if(d.go)go(d.go);
  else if('mic'in d)mic.on?micOff():micOn();
+ else if('pick'in d){now.pick=d.pick;meter();$(`#mpick [data-pick="${d.pick}"]`)?.focus()}
  else if('undo'in d){X.at--;X.ok.length=X.at;mic.used='';draw()}
  else if(d.stage){S.stage[inst]=+d.stage;const D=day();if(!D.done.some(Boolean))S.day[inst]=null;keep();draw();say(`Daily practice now follows stage ${+d.stage+1}${S.day[inst]&&day().stage!=+d.stage?', from tomorrow':''}.`)}
  else if('newday'in d){S.day[inst]=null;keep();draw()}

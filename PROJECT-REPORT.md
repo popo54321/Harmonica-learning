@@ -4,9 +4,19 @@ Everything that has happened in this project: what was asked, decided, added, ch
 **Every pull request or push updates this file.** Never guess a reason: write "reason not recorded".
 
 ## Where it stands now
-27 December 2026: the app is built in `docs/`, with every stage of both harmonicas. It is not live yet: GitHub Pages has to be switched on by Po. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
+27 December 2026: the app is built in `docs/`, with every stage of both harmonicas. It is live at https://popo54321.github.io/Harmonica-learning/ and Po has tried it. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
 
 ## Latest changes
+
+### 2026-12-27: A big listening display with a level bubble
+- **Asked for:** "it working but it hard to look espescially when you bend"; "we don't know if bend too far or note how much off. If we can have something like a level bubble to show how off it is that will be nice."
+- **Added:** a large dark display at the top while the app listens: the hole in very big figures, a spirit level with a bubble (left is too low or bent too far, right is too high or not far enough), the amount in words, a moving line that draws the bend past each note, buttons to choose which bend to aim for, and the last note kept on screen after playing stops. The screen stays on while listening.
+- **Changed:** a bend now has to be within a fifth of a step before the app moves on or fills the hold bar. A bend that is a little off pauses the bar and no longer counts.
+- **Removed, and why:** the small message box while listening, because it couldn't be read while playing.
+- **Kept as it was:** how notes are found, and how the tests are marked.
+- **Decisions:** in tune means within 20% of a step, because harmonicas are not tuned exactly and breath moves the note; this is the AI's judgement. The hole picture lit nothing during a bend, so the hole now stays lit.
+- **Checked:** 33 tests and 17 browser checks with computer-made sounds that slide like a bend, at phone and computer sizes. **Not checked:** the new display with a real harmonica.
+- **Next:** Po tries it and says if the bubble is too jumpy or too strict.
 
 ### 2026-12-27: The chosen trains
 - **Asked for:** "Keep original diatonic and use chromatic 2 but make it look more oriental express".
