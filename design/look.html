@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Harmonica Line preview</title>
+<meta name="claude:search" content="Clickable preview of a harmonica practice web app. It shows a first day, a half-way point and a practice in progress, with a tappable ten-hole harmonica, six stages with checklists, a metronome, pop and blues backing tracks and short lessons on sharps, flats and chords. The look is a harmonica drawn as a train crossing a bridge at sunset.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Rokkitt:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b262c);--ink:light-dark(#12323a,#eef6f4);--soft:light-dark(#4a656b,#a9c3c4);--line:light-dark(#cfdcda,#28505a);--panel:light-dark(#e3f1ec,#123a43);--teal:#0e4650;--red:#c23a22;--redtext:light-dark(#b8341d,#ff9c84);--lamp:#ffd48a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Rokkitt,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,50px);font-weight:800}h2{font-size:28px}h3{font-size:21px}p{margin:0;max-width:66ch}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--red);color:#fff;border-radius:10px;padding:14px 24px;font-size:18px}
+.alt{border:2px solid currentColor;border-radius:10px;padding:10px 18px}
+.soft{color:var(--soft)}
+#demo{background:#12323a;color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+#demo button{font-size:14px;padding:0 9px;border-radius:8px;border:1px solid #6d949b}
+#demo [aria-pressed=true]{background:#fff;color:#12323a}
+nav{position:fixed;z-index:5;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav b{display:none}
+nav button{font-size:13px;padding:8px 2px 10px;display:grid;justify-items:center;gap:3px;color:var(--soft);min-height:62px}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current]{color:var(--redtext);box-shadow:inset 0 3px var(--red)}
+.hero{background:var(--teal);color:#fff}
+.hero>div{padding:22px 20px 18px;display:grid;gap:12px;justify-items:start;align-content:center}
+.hero>svg{display:block;width:100%}
+.wrap{padding:26px 20px 34px;display:grid;gap:28px;max-width:1120px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{border-bottom:1px solid var(--line)}
+.steps button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:start;padding:13px 0;font-weight:400}
+.steps b{display:block;font-size:17px}
+.box{width:28px;height:28px;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center}
+[aria-pressed=true]>.box{background:var(--teal);border-color:var(--teal)}
+.box svg{width:18px;fill:none;stroke:#fff;stroke-width:3.5;opacity:0}[aria-pressed=true]>.box svg{opacity:1}
+.harp{background:linear-gradient(#f7fafa,#b9c8ca 16%,#eef3f3 24%,#93a7aa 27%,#93a7aa 73%,#eef3f3 76%,#c6d3d4 86%,#7f9599);border-radius:16px/26px;padding:26px 8px;box-shadow:0 6px 0 #0a2d34;max-width:680px}
+.harp div{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;background:#101a1c;padding:6px;border-radius:4px}
+.harp button{color:#fff;padding:4px 0;border-radius:3px;background:#26383c;display:grid;gap:2px;justify-items:center;font-size:14px;min-height:92px;align-content:center}
+.harp i{font-style:normal;font-size:13px;font-weight:400}
+.harp strong{font:800 20px/1 Rokkitt,serif}
+.harp .on{background:var(--lamp);color:#241500}.harp .bad{background:#ff9c84;color:#2b0700;outline:3px dashed #fff;outline-offset:-5px}
+.play{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;max-width:680px}
+.play button{flex:1 1 130px;background:var(--panel);border-radius:10px;padding:12px}
+.play b{display:block;font:800 24px/1.1 Rokkitt,serif}
+.tab{display:flex;flex-wrap:wrap;gap:8px;font:800 26px/1 Rokkitt,serif}
+.tab span{background:var(--panel);border-radius:8px;padding:12px 10px;min-width:52px;text-align:center}
+.tab .now{background:var(--red);color:#fff}
+.line{list-style:none;margin:0;padding:0}
+.line>li{position:relative;padding:0 0 26px 48px}
+.line>li:before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:var(--line)}
+.line>li:last-child:before{bottom:auto;height:20px}
+.line>li:after{content:"";position:absolute;left:4px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--soft)}
+.line>li.done:after{background:var(--teal);border-color:var(--teal)}.line>li.done:before{background:var(--teal)}
+.line>li.here:after{border-color:var(--red);background:var(--lamp)}
+.line summary{cursor:pointer;min-height:44px;list-style:none}.line summary::-webkit-details-marker{display:none}
+.line summary em{font-style:normal;font-weight:700;color:var(--redtext);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.twelve{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px}
+.twelve span{background:var(--panel);border-radius:8px;text-align:center;padding:12px 0;font:800 24px/1 Rokkitt,serif}.twelve .now{background:var(--red);color:#fff}
+.keys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:680px}
+.keys button{height:104px;padding:0 0 8px;display:grid;align-content:end;justify-items:center;border-radius:0 0 6px 6px;background:#fff;color:#12323a;border:1px solid #8aa1a5;font-size:14px;line-height:1.2}
+.keys .k{background:#12323a;color:#fff;height:84px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+input[type=range]{width:min(100%,360px);accent-color:var(--red);height:44px}
+.say{border-radius:12px;padding:16px 18px;background:var(--panel);display:grid;gap:4px}
+.say b{font:800 24px/1.15 Rokkitt,serif}.say.warn{background:#ffd9cf;color:#3d0d02}
+.pick{border:2px solid var(--line);border-radius:10px;padding:8px 14px}.pick[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.clock{font:800 62px/1 Rokkitt,serif;font-variant-numeric:tabular-nums}
+section{display:grid;gap:14px;align-content:start}
+@media(min-width:900px){
+body{padding:0 0 0 210px}
+nav{inset:0 auto 0 0;width:210px;grid-template-columns:1fr;align-content:start;border:0;background:var(--teal);color:#fff;padding:26px 12px;gap:4px}
+nav b{display:block;font:800 28px/1 Rokkitt,serif;padding:0 10px 20px}
+nav button{grid-template-columns:26px 1fr;justify-items:start;align-items:center;gap:12px;font-size:16px;padding:0 12px;min-height:50px;color:#d5e8e6;border-radius:10px}
+nav [aria-current]{background:#fff;color:#12323a;box-shadow:none}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.hero>div{padding:30px 20px 30px 40px}
+.wrap{padding:36px 40px;gap:36px 52px}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+</style></head><body>
+<div id="demo"><span>Preview</span><button data-s="new">First day</button><button data-s="mid">Half-way</button><button data-s="play">Mid-practice</button></div>
+<nav aria-label="Main" id="nav"></nav>
+<main id="app"></main>
+<script>
+{
+const $=q=>document.querySelector(q),app=$('#app');
+const BLOW=['C4','E4','G4','C5','E5','G5','C6','E6','G6','C7'],DRAW=['D4','G4','B4','D5','F5','A5','B5','D6','F6','A6'];
+const BEND={1:['D♭4'],2:['G♭4','F4'],3:['B♭4','A4','A♭4'],4:['D♭5'],6:['A♭5'],8:['E♭6'],9:['G♭6'],10:['B6','B♭6']};
+const SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const midi=n=>SEMI[n[0]]+(n.includes('♭')?-1:n.includes('♯')?1:0)+12*(+n.slice(-1)+1);
+const nm=n=>n.slice(0,-1);
+const TRACK={pop:{n:'Pop and folk in C',t:['C','G','Am','F','C','G','F','C']},blues:{n:'Blues in G',t:[...'GGGGCCGGDCGD']}};let style='pop',ac,master;
+const audio=()=>{if(!ac){ac=new (window.AudioContext||webkitAudioContext)();master=ac.createDynamicsCompressor();master.connect(ac.destination)}ac.resume();return ac};
+function tone(m,t,d,type='sawtooth',v=.12){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type=type;o.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=2200;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(f).connect(g).connect(master);o.start(t);o.stop(t+d+.02)}
+const sound=n=>{audio();[].concat(n).forEach(x=>tone(midi(x),ac.currentTime,.9))};
+
+const STAGES=[
+['Clean notes','The right hole and the right breath, with one note at a time.',['Cover holes 3 and 5 with your fingers and hear hole 4 alone','Hold 4↑ for 8 seconds with one note only','Hold 4↓ for 8 seconds with one note only','Change between 4↑ and 4↓ ten times without moving your lips','Play holes 1 to 6 cleanly, blowing','Play holes 1 to 6 cleanly, drawing','Move 4↑ 5↑ 6↑ and back without touching a wrong hole','Pass: 20 notes called at random, 18 of them clean']],
+['First songs','Moving around with a steady beat.',['Play the C scale up and down: 4↑ 4↓ 5↑ 5↓ 6↑ 6↓ 7↓ 7↑','Tap your foot while you play','Say what a sharp and a flat are, with one example','Pass: play 5 songs from memory: one Thai, one folk, one pop, one classical and one you choose']],
+['Chords','Several notes at once, and the start of tongue blocking.',['Blow holes 1, 2 and 3 together and hear the C chord','Draw holes 2, 3 and 4 together and hear the G chord','Play a slow train rhythm for 30 seconds','Get a clean 4↑ with your tongue covering holes 1 to 3','Play one song with tongue blocking','Pass: keep a chord rhythm going for 2 minutes']],
+['Bending and other keys','Bent notes in tune, and your C harmonica played in G.',['Bend 4↓ and hold it in tune','Bend 1↓ and 6↓','Bend 2↓ to both of its lower notes','Bend 3↓ to all three of its lower notes','Play a tune in G on your C harmonica','Pass: make up your own part over a pop track and a blues track']],
+['By ear and jamming','Find the key, copy what you hear, and leave space.',['Find the home note of a song you do not know','Copy a 4-note phrase after hearing it twice','Play quietly behind a singer','Pass: work out 10 songs by ear, at least 3 of them Thai, and join one jam']],
+['Advanced','Each technique, used in a real song.',['Vibrato','Opening and closing your hands','Octaves','High bends on holes 8, 9 and 10','Overblows on holes 4, 5 and 6','Pass: one song for each technique']]];
+const DAY={new:[['Warm up',3,'Breathe slowly through holes 1, 2 and 3',['123↑','123↓']],['One clean hole',5,'Hold hole 4, blowing and then drawing',['4↑','4↓']],['Move without slipping',5,'Three neighbouring holes and back',['4↑','5↑','6↑','5↑','4↑']],['Mary Had a Little Lamb',5,'The first line, slowly',['5↑','4↓','4↑','4↓','5↑','5↑','5↑']],['Listen and copy',2,'Hear a note, then find it',['4↑','5↑','6↑']]],
+mid:[['Warm up',3,'The C scale, up and down',['4↑','4↓','5↑','5↓','6↑','6↓','7↓','7↑']],['Train rhythm',5,'Draw twice, blow twice, like wheels on a track',['123↓','123↓','123↑','123↑']],['Tongue on the holes',5,'Cover holes 1 to 3 so that hole 4 sounds alone',['4↑','4↓']],['Ode to Joy, by Beethoven',5,'The first line, from memory',['5↑','5↑','5↓','6↑','6↑','5↓','5↑','4↓']],['Listen and copy',2,'Copy a phrase of three notes',['6↑','5↑','4↑']]]};
+let S,view,sel=4,step=2,left=192,run=null,met=null,back=null,bpm=80,bar=0,open=null;
+const tick='<span class="box"><svg viewBox="0 0 24 24"><path d="M5 13l5 5 9-11"/></svg></span>';
+function setState(k){stopAll();S={k,stage:k=='mid'?2:0,today:k=='mid'?[1,1,0,0,0]:k=='play'?[1,1,0,0,0]:[0,0,0,0,0],
+ ticks:STAGES.map((s,i)=>s[2].map((_,j)=>k=='mid'?i<2||i==2&&j<3:k=='play'?i==0&&j<3:false))};open=null;step=2;left=192;
+ document.querySelectorAll('#demo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==k));go(k=='play'?'practice':'today')}
+const plan=()=>DAY[S.k=='mid'?'mid':'new'];
+const NAV=[['today','Today','<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>'],['stages','Stages','<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 8v8M12 5h8M12 19h8"/>'],['harmonica','Harmonica','<rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6 11v2M10 11v2M14 11v2M18 11v2"/>'],['tools','Tools','<path d="M8 3h8l4 18H4zM12 16l5-9"/>'],['learn','Learn','<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>']];
+$('#nav').innerHTML='<b>Harmonica Line</b>'+NAV.map(n=>`<button data-go="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg>${n[1]}</button>`).join('');
+const harp=(on=[],bad=[],dir='')=>`<div class="harp"><div>${BLOW.map((b,i)=>{const h=i+1;return `<button data-h="${h}" class="${bad.includes(h)?'bad':on.includes(h)?'on':''}" aria-label="Hole ${h}, blow ${nm(b)}, draw ${nm(DRAW[i])}"><i>${nm(b)}↑</i><strong>${h}</strong><i>${nm(DRAW[i])}↓</i></button>`}).join('')}</div></div>`;
+const scene=()=>{const w=[...Array(10)].map((_,i)=>`<rect x="${226+i*45}" y="196" width="33" height="34" rx="2" fill="#ffd48a"/><rect x="${226+i*45}" y="196" width="33" height="9" fill="#f2a95c"/>`).join('');
+const wheels=[250,310,370,560,620,680].map(x=>`<circle cx="${x}" cy="283" r="17" fill="#0a2d34"/><circle cx="${x}" cy="283" r="7" fill="#93a7aa"/>`).join('');
+const arches=[...Array(6)].map((_,i)=>`<path d="M${-20+i*150} 430v-52a57 57 0 0 1 114 0v52z" fill="url(#sk2)"/>`).join('');
+return `<svg viewBox="0 0 800 430" role="img" aria-label="A harmonica rolling over a bridge at sunset like a train, with its ten holes lit as windows"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#0e4650"/><stop offset=".45" stop-color="#3f8a8a"/><stop offset=".78" stop-color="#f6b48c"/><stop offset="1" stop-color="#ee7d5c"/></linearGradient><linearGradient id="sk2" x2="0" y2="1"><stop stop-color="#f08a66"/><stop offset="1" stop-color="#c9573f"/></linearGradient><linearGradient id="ch" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#b4c6c8"/><stop offset=".55" stop-color="#f0c3a8"/><stop offset="1" stop-color="#71898d"/></linearGradient></defs>
+<rect width="800" height="430" fill="url(#sk)"/><circle cx="600" cy="236" r="92" fill="#ffe2b0"/>
+<path d="M0 262q110-70 230-16t250-22 320 18v190H0z" fill="#d98a72"/><path d="M0 300q150-52 330-10t470-22v170H0z" fill="#8f5a58"/>
+<g fill="#fbe3d2"><circle cx="120" cy="118" r="22"/><circle cx="166" cy="92" r="30"/><circle cx="226" cy="74" r="36"/><circle cx="300" cy="66" r="28"/><circle cx="360" cy="70" r="16"/></g>
+<path d="M0 300h800v130H0z" fill="#12323a"/>${arches}<path d="M0 298h800v12H0z" fill="#0a2d34"/><path d="M0 298h800v3H0z" fill="#f6b48c"/>
+<g><path d="M60 270v-62h58v-34h62v96z" fill="#c23a22"/><path d="M60 246h120v24H60z" fill="#8c2413"/><path d="M76 208v-46h-8v-12h34v12h-8v46z" fill="#12323a"/><rect x="130" y="186" width="36" height="30" rx="3" fill="#ffd48a"/><path d="M112 166h74v10h-74z" fill="#12323a"/><path d="M60 252l-24 28h24z" fill="#12323a"/><circle cx="58" cy="224" r="9" fill="#ffe9c0"/><circle cx="86" cy="281" r="19" fill="#0a2d34"/><circle cx="148" cy="281" r="19" fill="#0a2d34"/><circle cx="86" cy="281" r="8" fill="#93a7aa"/><circle cx="148" cy="281" r="8" fill="#93a7aa"/><path d="M180 256h36v8h-36z" fill="#0a2d34"/></g>
+<g>${wheels}<path d="M222 188q4-46 44-48h376q44 2 48 48z" fill="url(#ch)"/><path d="M262 152q190-12 384 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="206" y="186" width="500" height="54" rx="6" fill="#101a1c"/>${w}<path d="M222 238h468q-6 32-44 34H266q-38-2-44-34z" fill="url(#ch)"/><path d="M222 238h468l-2 7H224z" fill="#506a6e"/><g fill="#506a6e"><circle cx="236" cy="180" r="5"/><circle cx="676" cy="180" r="5"/></g></g></svg>`};
+const V={
+today(){const p=plan(),d=S.today.filter(Boolean).length,first=S.k=='new',n=p.findIndex((_,i)=>!S.today[i]);
+return `<div class="hero"><div><h1>${first?'Your first practice':d==5?'Practice finished':'Ready to carry on'}</h1><p>${first?'Twenty minutes in five short parts. You only need your Special 20 in C.':`Stage ${S.stage+1}, ${STAGES[S.stage][0].toLowerCase()}. ${d} of 5 parts done today.`}</p>${n<0?'<p>Come back tomorrow, or repeat any part below.</p>':`<button class="go" data-start="${n}">${first?'Start':'Carry on with'} ${first?'practice':p[n][0].toLowerCase().replace('ode to joy, by beethoven','Ode to Joy')}</button>`}</div>${scene()}</div>
+<div class="wrap two"><section><h2>Today, 20 minutes</h2><ul class="steps">${p.map((x,i)=>`<li><button data-day="${i}" aria-pressed="${!!S.today[i]}">${tick}<span><b>${x[0]}</b><span class="soft">${x[2]}</span></span><span>${x[1]} min</span></button></li>`).join('')}</ul><p class="soft">Tap a part to tick it. You can do them in any order.</p></section>
+<section><h2>Your harmonica</h2><p>Tap a hole to choose it, then hear it. ↑ means blow and ↓ means draw.</p>${pad()}</section></div>`},
+stages(){return `<div class="wrap"><section><h1>Six stages</h1><p>Every stage is open. Move on when you pass the last line, however long it takes.</p></section><ol class="line">${STAGES.map((s,i)=>{const d=S.ticks[i].filter(Boolean).length,o=open==null?i==S.stage:open==i;return `<li class="${d==s[2].length?'done':i==S.stage?'here':''}"><details data-i="${i}" ${o?'open':''}><summary><h2>${i+1}. ${s[0]}</h2><p>${s[1]}</p><em>${i==S.stage?'You are here. ':''}${d} of ${s[2].length} done</em></summary><ul class="steps">${s[2].map((t,j)=>`<li><button data-t="${i},${j}" aria-pressed="${S.ticks[i][j]}">${tick}<span>${t}</span><span></span></button></li>`).join('')}</ul></details></li>`}).join('')}</ol></div>`},
+harmonica(){return `<div class="wrap"><section><h1>Special 20 in C</h1><p>Blow notes are above the hole number and draw notes are below it. Choose a hole, then press a note to hear it.</p>${pad()}</section><section><h2>Chords to try</h2><div class="play"><button data-n="C4,E4,G4"><b>123↑</b>C chord: C, E, G</button><button data-n="G4,B4,D5"><b>234↓</b>G chord: G, B, D</button><button data-n="D5,F5,A5"><b>456↓</b>D minor chord: D, F, A</button></div></section></div>`},
+tools(){const T=TRACK[style].t;return `<div class="wrap two"><section><h1>Tools</h1><h2>Hear what I play</h2><p>Play one note. The app shows the hole and tells you if a neighbour is sounding too.</p>${harp([4])}<div class="say" role="status" style="margin-top:10px"><b>4↑, one clean note</b><span>Example result. Listening comes with stage 1.</span></div></section>
+<section><h2>Metronome</h2><p class="clock" id="bpm">${bpm}</p><label for="tempo">Beats per minute</label><input id="tempo" type="range" min="40" max="180" value="${bpm}"><div class="row"><button class="go" data-met>${met?'Stop':'Start'} metronome</button></div>
+<h2 style="margin-top:20px">Backing track</h2><div class="row">${Object.entries(TRACK).map(([k,v])=>`<button class="pick" data-style="${k}" aria-pressed="${k==style}">${v.n}</button>`).join('')}</div><p>${T.length} bars, then it starts again. Your C harmonica fits.${style=='pop'?' Am means A minor, a sadder-sounding chord.':''}</p><div class="twelve">${T.map((c,i)=>`<span class="${back&&i==bar?'now':''}">${c}</span>`).join('')}</div><div class="row"><button class="go" data-back>${back?'Stop':'Play'} backing track</button></div></section></div>`},
+learn(){const K=['C','C♯|D♭','D','D♯|E♭','E','F','F♯|G♭','G','G♯|A♭','A','A♯|B♭','B'];return `<div class="wrap"><section><h1>Sharps and flats</h1><p>Music uses twelve notes, then they repeat higher up. Tap along the row and each one is one small step higher.</p><div class="keys">${K.map((k,i)=>`<button class="${k[1]?'k':''}" data-m="${60+i}">${k.replace('|','<br>')}</button>`).join('')}</div><p><b>Sharp (♯)</b> means one step up. C♯ is one step above C.</p><p><b>Flat (♭)</b> means one step down. D♭ is one step below D.</p><p>C♯ and D♭ are the same sound with two names. There is nothing between E and F, or between B and C.</p></section>
+<div class="wrap two" style="padding:0"><section><h2>What a chord is</h2><p>A chord is several notes played together. Start on C, skip D, take E, skip F, take G. C, E and G make the C chord, and you play it by blowing holes 1, 2 and 3.</p><div class="row"><button class="alt" data-n="C4">C</button><button class="alt" data-n="E4">E</button><button class="alt" data-n="G4">G</button><button class="go" data-n="C4,E4,G4">All three</button></div></section>
+<section><h2>One harmonica, several keys</h2><p>Your C harmonica plays Thai, folk, pop and classical tunes in C. It also suits blues and rock in G, where the home note is 2↓. Minor tunes, which often sound sad, can sit in A minor, where the home note is 6↓.</p><p>If a tune uses a note your harmonica doesn’t have, you bend to reach it or change harmonica.</p></section></div></div>`},
+practice(){const x=plan()[step],play=S.k=='play'&&step==2;return `<div class="wrap two"><section><div class="row"><button class="alt" data-go="today">Leave practice</button><span class="soft">Part ${step+1} of 5</span></div><h1>${x[0]}</h1><p>${x[2]}.</p><div class="tab">${x[3].map((t,i)=>`<span class="${i==0?'now':''}">${t}</span>`).join('')}</div><p class="clock" id="clock">${fmt()}</p><div class="row"><button class="go" data-clock>${run?'Pause':left<x[1]*60?'Carry on':'Start clock'}</button><button class="alt" data-done>Done, next part</button></div></section>
+<section>${harp([+x[3][0][0]],play?[5]:[])}${play?`<div class="say warn" role="status" style="margin-top:10px"><b>Holes 4 and 5 are both sounding</b><span>Make your lip opening smaller, then move a little to the left.</span></div><p class="soft">Example of the app listening.</p>`:''}<h3 style="margin-top:12px">If it goes wrong</h3><p>Slide the harmonica, and keep your head still. Go slowly enough that every note is clean, and rest if you feel dizzy.</p><div class="row"><button class="alt" data-n="${x[3][0].length>2?(x[3][0].includes('↑')?'C4,E4,G4':'D4,G4,B4'):(x[3][0].includes('↑')?BLOW:DRAW)[+x[3][0][0]-1]}">Hear the first note</button></div></section></div>`}};
+function pad(){const h=sel,b=BEND[h]||[];return harp([h])+`<div class="play"><button data-n="${BLOW[h-1]}"><b>${h}↑ ${nm(BLOW[h-1])}</b>Blow</button><button data-n="${DRAW[h-1]}"><b>${h}↓ ${nm(DRAW[h-1])}</b>Draw</button>${b.map((n,i)=>`<button data-n="${n}"><b>${h}${h>7?'↑':'↓'}${'′'.repeat(i+1)} ${nm(n)}</b>${b.length>1?`Bend ${i+1}`:'Bend'}</button>`).join('')}</div>`}
+const fmt=()=>`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+function draw(){app.innerHTML=V[view]();document.querySelectorAll('#nav button').forEach(b=>b.dataset.go==view||view=='practice'&&b.dataset.go=='today'?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function go(v){stopAll();view=v;draw();scrollTo(0,0)}
+function stopAll(){clearInterval(run);clearInterval(met);clearInterval(back);run=met=back=null}
+function toggleClock(){if(run){clearInterval(run);run=null}else run=setInterval(()=>{if(left>0)left--;const c=$('#clock');if(c)c.textContent=fmt();if(!left){clearInterval(run);run=null;draw()}},1000);draw()}
+function startMet(){audio();let next=ac.currentTime+.05,n=0;met=setInterval(()=>{while(next<ac.currentTime+.15){tone(n++%4?84:91,next,.05,'square',.15);next+=60/bpm}},25)}
+function startBack(){audio();const R={G:43,C:48,D:50,A:45,F:41},T=TRACK[style].t,b=.6;let t0=ac.currentTime+.1,n=0;bar=0;back=setInterval(()=>{while(t0+n*b<ac.currentTime+.2){const t=t0+n*b,c=T[Math.floor(n/4)%T.length],r=R[c[0]],th=c[1]?3:4,bl=style=='blues';tone(r+(bl?[0,4,7,9]:[0,0,7,7])[n%4],t,b*.9,'triangle',.4);if(n%2)[12,12+th,bl?22:19].forEach(i=>tone(r+i,t,.18,'sawtooth',.05));tone(100,t+b*.66,.03,'square',.04);n++}
+ const now=Math.max(0,Math.floor((ac.currentTime-t0)/b/4))%T.length;if(now!=bar){bar=now;document.querySelectorAll('.twelve span').forEach((s,i)=>s.classList.toggle('now',i==bar))}},50)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s)setState(d.s);else if(d.go)go(d.go);
+ else if(d.start!=null){step=+d.start;left=plan()[step][1]*60;go('practice')}
+ else if(d.day!=null){S.today[d.day]=S.today[d.day]?0:1;draw()}
+ else if(d.t){const[i,j]=d.t.split(',');S.ticks[i][j]=!S.ticks[i][j];open=+i;draw()}
+ else if(d.h){if(view=='practice'||view=='tools'){sound(BLOW[d.h-1])}else{sel=+d.h;draw();$(`[data-h="${sel}"]`).focus({preventScroll:true})}}
+ else if(d.n)sound(d.n.split(','));
+ else if(d.m){audio();tone(+d.m,ac.currentTime,.8)}
+ else if('clock'in d)toggleClock();
+ else if('done'in d){S.today[step]=1;stopAll();if(S.k=='play')S.k='new2';const n=S.today.findIndex(x=>!x);if(n<0)go('today');else{step=n;left=plan()[n][1]*60;go('practice')}}
+ else if('met'in d){if(met){stopAll()}else{stopAll();startMet()}draw()}
+ else if(d.style){stopAll();style=d.style;bar=0;draw()}
+ else if('back'in d){if(back){stopAll()}else{stopAll();startBack()}draw()}});
+document.addEventListener('input',e=>{if(e.target.id=='tempo'){bpm=+e.target.value;$('#bpm').textContent=bpm}});
+document.addEventListener('toggle',e=>{if(e.target.dataset?.i&&e.target.open)open=+e.target.dataset.i},true);
+setState('new');
+}
+</script></body></html>

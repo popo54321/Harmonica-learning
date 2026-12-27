@@ -1,0 +1,35 @@
+# Project report: Harmonica learning
+
+Everything that has happened in this project: what was asked, decided, added, changed, removed and kept. Newest first.
+**Every pull request or push updates this file.** Never guess a reason: write "reason not recorded".
+
+## Where it stands now
+27 December 2026: a clickable preview of the look is in `design/look.html`, waiting for Po's yes. The app itself is not built.
+
+## Latest changes
+
+### 2026-12-27: Clickable preview of the look
+- **Asked for:** a checklist and training guide for a Special 20 harmonica in C, as a web app, with a plan first.
+- **Added:** `design/look.html`, showing a first day, a half-way point and a practice in progress, on phone and computer; this report; `CLAUDE.md`.
+- **Changed:** the plan moved away from mainly blues, because Po wants Thai songs, folk, pop and classical.
+- **Removed, and why:** nothing.
+- **Kept as it was:** the six stages.
+- **Decisions:** see the table below.
+- **Checked:** every screen at 390 and 1280 pixels wide in light, and at 360 in dark, in a real browser: no sideways scrolling, no cut button text, no script errors. **Not checked:** a real phone, how the sounds seem to the ear, or anything with a real harmonica. The preview does not save ticks or listen.
+- **Next:** Po's yes to the look, then stage 1 live.
+
+## Decisions
+| Date | Decision | Who | Why | Source | Still in force? |
+|---|---|---|---|---|---|
+| 2026-12-27 | Special 20 first, Discovery 48 later | Po | Wants to learn the Special 20 first | Project chat | Yes |
+| 2026-12-27 | A web app, planned before building | Po | Reason not recorded | "I want it as web app by the way. Aslo plan first" | Yes |
+| 2026-12-27 | Six stages, each passed by a test and none locked | Po said yes to the plan; order and pass marks proposed by the AI | Clean notes must come before tricks | Project chat | Yes |
+| 2026-12-27 | Practice length is the AI's choice: 20 minutes a day | Po left it open | Reason not recorded | "Up to you" | Yes |
+| 2026-12-27 | Music: Thai, folk, pop and classical | Po | His taste | "Everything from thai song to folk to pop to even classical" | Yes |
+| 2026-12-27 | The app listens and shows which hole was played | Po | Wrong holes are his main problem | Project chat | Yes |
+| 2026-12-27 | Buy harmonicas in A, D and G from stage 4 | Po | One harmonica can't comfortably cover every key | Project chat | Yes |
+| 2026-12-27 | Public hosting on GitHub Pages; progress stays on the device, with a backup button | Po | Free, and progress stays private | Project chat | Yes |
+
+## Removed or reverted
+| What | When | Why | Source |
+|---|---|---|---|
