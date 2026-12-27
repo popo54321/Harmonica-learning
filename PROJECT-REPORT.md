@@ -8,6 +8,14 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Always light
+- **Asked for:** Po doesn't like dark mode in apps he only opens for a few minutes; he wants them "warm and gentle to the eyes", not bright. For this app: "yes, just make it always light."
+- **Changed:** the app no longer turns dark when the phone is in dark mode. The plain white page behind the text is now a warm cream in Diatonic, Chromatic and Music.
+- **Removed, and why:** the dark colours, because Po asked for light only.
+- **Kept as it was:** the coloured top bars, the trains, and the big listening display, which stays dark as Po last saw it.
+- **Decisions:** cream instead of white is the AI's choice, from Po's words "not bright light". Each section has its own slightly different cream.
+- **Checked:** all the tests and browser checks, after joining it with the Scales page, with a new one of each that fails if the app turns dark again; looked at each section on a phone-sized screen set to dark, and one on a computer-sized screen. **Not checked:** a real phone.
+
 ### 2026-12-27: Scales of the world, linked to the key pickers
 - **Asked for:** "can we teach the scale of each type of music? Not just the normal scale, but also those folk and exotic scale"; "like Arabic, Egyptian scale. I told you I want every kind of exotic or weird scale"; "we add it to the instrument pick that we already made to like which key good for what."
 - **Added:** a Scales page in Music with 59 scales, sorted into 23 kinds of music. Each scale can be heard, shows its holes on both harmonicas, says which harmonica to pick up for any home note, and can be played with the app listening. A lesson on what a scale is, and an exercise to tell scales apart by ear. The key picker in both modes now lists the scales that suit each key, and the music guide lists the scales of each music. Eleven new kinds of music in the guide and the travel page: jazz, Arabic and Egyptian, Turkish, Persian, Jewish and klezmer, Eastern European and Balkan, Spanish and flamenco, Indian, Ethiopian, Indonesian, Andean and Brazilian.

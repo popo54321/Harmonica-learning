@@ -1,5 +1,5 @@
 // Keeps a whole copy of the app on the device. Change VERSION with every release: tests check that it matches the files.
-const VERSION='de9ba934ef';
+const VERSION='6b65f9281c';
 const FILES=['./','app.js','content.js','listen.js','fluency.js','goals.js','keys.js','theory.js','music.js','scales.js','scaleui.js','meter.js','notes.js','store.js','trains.js','style.css','manifest.webmanifest','fonts/rokkitt.woff2','fonts/figtree.woff2','fonts/signs.woff2','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
 const CACHE='harmonica-practice-'+VERSION;
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
