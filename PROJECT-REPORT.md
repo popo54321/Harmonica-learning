@@ -8,6 +8,22 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-27: Two separate modes, a key guide and music by country
+- **Asked for:** how each key differs and which to bring for each kind of music; folk split into Celtic, Irish, Thai, Chinese, Japanese and so on; diatonic and chromatic as separate modes, "each one have it own whole stuff".
+- **Added:** a switch between Diatonic and Chromatic at the top of every screen, each with its own daily practice, stages, tests, holes, tools, lessons, key and progress; "Which key does what"; "Kinds of music", with 11 kinds; travel advice by kind of music.
+- **Added after two more messages:** a key guide written for the chromatic (keys to play in, keys to own, and a key for each kind of music); "Common problems and questions" in both modes, starting with Po's own: the chromatic is harder to slide along and needs more breath. Teachers confirm that this is common: https://www.bluesharmonica.com/chromatic_embouchurebreathing and https://www.bluesharmonica.com/chromatic_air
+- **Changed:** Learn is now a list of short lessons, because one page had become too long.
+- **Removed, and why:** the harmonica buttons inside each screen, replaced by the switch at the top.
+- **Kept as it was:** the stages and tests.
+- **Decisions:** which key sounds best for quiet Asian tunes is the AI's judgement. Facts came from these pages:
+  - Irish keys: https://www.brendan-power.com/play-irish-music-blues.html
+  - Keys to own: https://www.dummies.com/article/round-out-your-harmonica-collection-with-additional-diatonic-harps-146679
+  - Thai notes and tuning: https://seasite.niu.edu/Thai/music/classical/thaitheory/scale.htm
+  - Japanese scales: https://en.wikipedia.org/wiki/In_scale and https://neirocca.pages.dev/en/articles/scale/yonanuki
+  - Chromatic in C: https://www.bluesharmonica.com/what_key_should_i_get_my_first_chromatic
+- **Checked:** both modes, every screen, lesson and tool in a browser; both versions of each printed tune give the same notes. **Not checked:** a real phone or real harmonica; the printed tune openings against a published score.
+- **Next:** Po's yes to the look.
+
 ### 2026-12-27: Tests section with its own tools, and a first-song lesson
 - **Asked for:** "Any test that need external tools made toold for it and have test section"; a place to write song names; teaching on what to play for a song and how to pick one.
 - **Added:** a Tests tab with one test for each stage; tools inside the app that call notes, name notes, play phrases and tracks, keep the beat and the time, and hold a song list; a Practise button on checklist steps that need a tool; the lesson "Your first song".
