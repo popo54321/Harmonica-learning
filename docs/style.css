@@ -149,3 +149,4 @@ nav [aria-current]{background:#fff;color:#12323a;box-shadow:none}
 .chk{display:flex;gap:10px;align-items:center;min-height:48px}.chk input{width:22px;height:22px;accent-color:var(--red)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.opts button{min-height:72px;border-radius:14px;border:3px solid var(--line);background:var(--panel);color:var(--ink);padding:10px;opacity:1}.opts b{font:800 23px/1.15 Signs,Rokkitt,serif;display:block}.opts small{font-size:16px}.opts .sel{border-color:var(--red)}.opts .y{background:#1f6a4b;color:#fff;border-color:#1f6a4b}.opts .n{background:#a8321a;color:#fff;border-color:#a8321a}
 .big3{font:800 26px/1.25 Signs,Rokkitt,serif;background:var(--panel);border-radius:14px;padding:18px;margin:10px 0}.levels .alt{justify-self:start;margin-top:6px}.go[disabled]{opacity:.45}
+.pick small{font-size:14px;font-weight:400;opacity:.85}.faq .pickw{padding-bottom:12px}.say.warn b{color:inherit}
