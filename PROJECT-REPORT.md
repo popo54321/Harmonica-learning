@@ -8,6 +8,15 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-28: My harmonicas, and an answer for each kind of harmonica
+- **Asked for (Po):** "how will you know what is my harmonica? You don't have section to knows you just remember what I told you. So you need to add section that I can add my harmonica. And it should also say this answer for diatonic or chromatic since we have both".
+- **Added:** "My harmonicas" (Tools, Help, the first page and each scale page): tap the keys you own, diatonic and chromatic, as many as you have. The list starts empty, is saved on the device and is in the backup. The key picker lists owned ones first. Scales, songs, chords, "Find key" and jam advice say when you have the right one. Each scale page shows where that scale is easiest on each harmonica you own.
+- **Added:** every scale has two answers, "Diatonic:" and "Chromatic:", and a switch between them on its page. Reason: a note between two notes can often be reached on a diatonic by bending halfway, while a chromatic plays only the closest one, so one answer was wrong for the other.
+- **Changed:** texts that said "your harmonica" without knowing which one now say "a harmonica", "a diatonic" or "a chromatic". This replaces the reviewers' heading "Some notes fall between your harmonica's notes".
+- **Fixed on the way:** the app treated every chromatic as one in C. A chromatic in another key now gets its own holes.
+- **Kept:** all earlier pages and saved progress.
+- **Checked:** 74 code tests and 42 browser checks, at phone and computer sizes, with computer-made sound. **Not checked:** a real harmonica, a real phone, or a real chromatic in a key other than C.
+
 ### 2026-12-28: Plainer words and a simpler layout, agreed by three reviewers
 - **Asked for:** "What is note between yours? It confusing to read. I want you to fix the app. The app is already complete feature wise but now I want you to create these sub agent to brainstorm 'where each feature should be' and 'what to say' and 'what can we add more or remove'": a 12-year-old with no knowledge, a 70-year-old who is lost with technology, and the best player in the world giving the app to a student who moves away. "Not just review on their own they need to come up to what they all 3 agree on too. If anything conflicting they need to discuss and find final solution for each point".
 - **How it was done:** the three were played by AI, not by real people. Each went through the app alone, then answered the others on 21 points, then signed off one draft (17 points as written, 4 with changed words), then checked the finished screens. Each said yes on condition of a few last fixes. All the fixes were made. They were not shown the screens again after that.

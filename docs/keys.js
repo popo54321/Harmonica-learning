@@ -38,9 +38,9 @@ export const CKEY = {
   F: { mood: 'Calm and singing', fits: ['pop', 'english', 'classical'], use: 'Slow pop songs, hymns, singing along.' },
 };
 const SCALE = [0, 2, 4, 5, 7, 9, 11, 12], P = places('c').filter(x => x.hole < 11);
-export function chromatic(k) {
-  const pc = pcOf(k), root = pc < 5 ? 72 + pc : 60 + pc; let near = 0;
+export function chromatic(k, harp = 'C') { // harp: the key of the chromatic itself
+  const pc = (pcOf(k) - pcOf(harp) + 12) % 12, root = pc < 5 ? 72 + pc : 60 + pc; let near = 0;
   const holes = SCALE.map(s => { const a = P.filter(x => x.midi === root + s), x = [...a].sort((x, y) => !!x.slide - !!y.slide || (near ? Math.abs(x.hole - near) - Math.abs(y.hole - near) : y.hole - x.hole))[0]; near = x.hole; return x; });
   const n = holes.slice(0, 7).filter(x => x.slide).length;
-  return { ...CKEY[k], holes: holes.map(x => label(x).replace(' with the slide in', '*')), slides: n, high: pc, feel: k === 'D♭' ? 'Hold the slide in for almost every note' : n === 0 ? 'No slide at all' : n < 3 ? `${n} slide note${n > 1 ? 's' : ''}: comfortable` : n === 3 ? '3 slide notes: needs practice' : `${n} slide notes: hard work`, sad: keyAt(pc + 9) };
+  return { ...CKEY[k], holes: holes.map(x => label(x).replace(' with the slide in', '*')), slides: n, high: pc, ...(harp !== 'C' && k === 'D♭' ? { use: 'Slow ballads.' } : {}), feel: pc === 1 ? 'Hold the slide in for almost every note' : n === 0 ? 'No slide at all' : n < 3 ? `${n} slide note${n > 1 ? 's' : ''}: comfortable` : n === 3 ? '3 slide notes: needs practice' : `${n} slide notes: hard work`, sad: keyAt(pcOf(k) + 9) };
 }

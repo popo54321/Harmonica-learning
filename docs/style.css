@@ -161,3 +161,4 @@ html.big #app{zoom:1.2}html.big nav button{font-size:16px}
 .tab.tune{gap:6px;font-size:24px}.tab.tune span{min-width:46px;padding:10px 6px}.tab.tune .long{min-width:76px}.tab.tune+.tab.tune{border-top:1px solid var(--line);padding-top:10px}
 .say .sign{display:inline;font:inherit;font-weight:800}.fits{display:block;font-size:16px!important;font-weight:600}.tip b{font-size:21px}
 html.big .harp.ch{zoom:.84}
+.have{color:#1f6a4b}.own{list-style:none;margin:0;padding:0;display:grid;gap:8px}.own .pick{width:100%;text-align:start}.own small{display:block}.fits+.fits{margin-top:0}.fits{color:var(--ink)}.say span+span{margin-top:8px;font-weight:600}
