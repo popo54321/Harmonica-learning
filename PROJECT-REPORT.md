@@ -4,9 +4,34 @@ Everything that has happened in this project: what was asked, decided, added, ch
 **Every pull request or push updates this file.** Never guess a reason: write "reason not recorded".
 
 ## Where it stands now
-27 December 2026: the app is built in `docs/`, with every stage of both harmonicas, goals with three skill levels, and a Music section. It is live at https://popo54321.github.io/Harmonica-learning/ and Po has tried it. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
+28 December 2026: the app is built in `docs/`, with every stage of both harmonicas, goals with three skill levels, and a Music section. Its layout and wording were gone through by three imagined users and changed to what they agreed. It is live at https://popo54321.github.io/Harmonica-learning/ and Po has tried it. Po has chosen the trains: the first diatonic design, and a night express for the chromatic.
 
 ## Latest changes
+
+### 2026-12-28: Plainer words and a simpler layout, agreed by three reviewers
+- **Asked for:** "What is note between yours? It confusing to read. I want you to fix the app. The app is already complete feature wise but now I want you to create these sub agent to brainstorm 'where each feature should be' and 'what to say' and 'what can we add more or remove'": a 12-year-old with no knowledge, a 70-year-old who is lost with technology, and the best player in the world giving the app to a student who moves away. "Not just review on their own they need to come up to what they all 3 agree on too. If anything conflicting they need to discuss and find final solution for each point".
+- **How it was done:** the three were played by AI, not by real people. Each went through the app alone, then answered the others on 21 points, then signed off one draft (17 points as written, 4 with changed words), then checked the finished screens. Each said yes on condition of a few last fixes. All the fixes were made. They were not shown the screens again after that.
+- **Where they disagreed, and what they settled on:**
+
+| Point | Child | Older person | Master | Agreed |
+|---|---|---|---|---|
+| Bottom bar | Goals in it | Help in it | Goals in it | Today, Stages, Goals, Tools, Learn. Help sits at the top of every screen instead |
+| First day | A whole tune, no ear work | Ear work, but not a whole song | Ear work from the start | Mary Had a Little Lamb complete, then find one hidden note by ear. Working out songs starts on the second practice |
+| Two holes at once | Lips like whistling | No strong view | Narrow lips give a thin sound | Deep in the mouth, loose and wet, opening a little smaller but soft |
+| Goal card on Today | Early | Later | At once | After stage 1. Goals is always in the bar |
+| Top of Music | Jam and games | Lesson 1 | Lessons | One red lesson button, then five minutes, then the band, then all lessons |
+| "I can already do all of these" | Remove from stage 1 | Bottom of each stage | Bottom | Bottom of each stage, asks first, can be undone |
+| Scales with in-between notes | Avoid "tuning" | One short line | Never call the closest note the real one | "Some notes fall between your harmonica’s notes", with "bend halfway" or "closest note" beside the sign |
+
+- **Added:** a "Before you start" page with pictures; Help on every screen (microphone, no sound, lost ticks, bigger text, saving a copy); one whole tune for each stage, 6 for the diatonic and 5 for the chromatic, which the app follows note by note; "How to do it" pages for bending, tongue blocking, vibrato, octaves and overblows; "Last time", "Next" and the first whole tune on Today; a weekly recording reminder; a Music lesson linked from each stage; arrows on the chromatic picture.
+- **Changed:** "notes between yours" is gone everywhere. The levels are now Not tried yet, Can do it, Smooth, Without thinking. Tapping a part opens it and only the box ticks it. One red button on a screen at most. Small text is larger. The microphone button says "Let the app hear me", and a refusal stays on the screen with what to do. Learn has a new order.
+- **Mistakes fixed:** short puffs could pass the 8-second hold test; a stage ticked by hand said "Passed"; "You have every skill for this" ignored the Music skills; the lesson on finding a key pointed to the wrong note; the high-bend advice said only "very soft breath"; the half-bend notes had the name of the full bend; two notes of the same pitch in a row could be missed when a tune was followed.
+- **Moved, not lost:** Tests is inside Stages. Holes is inside Tools. The backup is in Help, with a link in Tools. The Music lessons list is on the first Music page. Strange scales are behind a button.
+- **Removed, and why:** the second key picker on Tools, the "sensible guess" line and the empty level boxes, because all three found them to be clutter. Repeated sharps and chords lessons in Learn were cut to what belongs to that harmonica, with a link to Music. The first line of Scarborough Fair was replaced by Greensleeves, because the copyright position of the well-known version is unclear.
+- **Kept as it was:** every skill, goal, scale and test, the key moods, travel, the trains, the level bubble, light and cream colours, and all saved progress.
+- **Decisions by the AI:** Auld Lang Syne replaced Scarborough Fair as the stage 5 tune, for the same copyright reason and because it is easy to hum. The tunes were written from memory and checked note by note by the master reviewer, also from memory, not against a printed score.
+- **Checked:** 72 tests, and 40 browser checks at three screen sizes and with bigger text, using computer-made sound. New checks cover each mistake above that a machine can test. **Not checked:** real people of these ages, a real harmonica, a real phone, the microphone steps in Help on each kind of phone, and the tunes against printed music.
+- **Next:** adjust from what Po finds.
 
 ### 2026-12-27: Always light
 - **Asked for:** Po doesn't like dark mode in apps he only opens for a few minutes; he wants them "warm and gentle to the eyes", not bright. For this app: "yes, just make it always light."

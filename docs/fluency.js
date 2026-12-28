@@ -1,9 +1,9 @@
 // Skills measured by how well you play, not by whether you did it once. Teaching and judging only: no page, no microphone.
 // Skill ids are what saved progress points at: never rename or reuse one.
-export const LEVELS = ['Not checked', 'Can do it', 'Smooth', 'Automatic'];
+export const LEVELS = ['Not tried yet', 'Can do it', 'Smooth', 'Without thinking'];
 
 // kind run: play the line at your own speed. call: one note at a time. chord: whole chords. beat: keep time. ear: copy by ear.
-// fast: a new line, one go, at a set speed. songs, self: you judge.   speed: notes a minute for smooth and automatic
+// fast: a new line, one go, at a set speed. songs, self: you judge.   speed: notes a minute for smooth and without thinking
 export const SKILLS = {
   d: {
     move: { n: 'Move between neighbouring holes', kind: 'run', speed: [90, 160], why: 'Most tunes move one step at a time.', lines: ['4↑ 4↓ 5↑ 5↓ 6↑ 6↓ 7↓ 7↑ 7↓ 6↓ 6↑ 5↓ 5↑ 4↓ 4↑', '4↑ 5↑ 4↓ 5↓ 5↑ 6↑ 5↓ 6↓ 6↑ 7↓ 6↓ 7↑', '7↑ 7↓ 6↓ 6↑ 7↓ 6↓ 6↑ 5↓ 6↓ 6↑ 5↓ 5↑ 4↓ 4↑'] },
@@ -13,7 +13,7 @@ export const SKILLS = {
     ear: { n: 'Copy what you hear', kind: 'ear', why: 'This is playing by ear: a sound goes in and the right hole comes out.' },
     fast: { n: 'Jump into a fast line', kind: 'fast', why: 'Speeding up one song trains that song. A new line every time trains you for the next song.' },
     chord: { n: 'Chord rhythm', kind: 'chord', speed: [80, 140], why: 'It lets you back someone else while they sing or play.', lines: ['123↓ 123↑ 123↓ 123↑ 123↓ 123↑ 123↓ 123↑', '234↓ 123↑ 234↓ 123↑ 234↓ 123↑ 234↓ 123↑'] },
-    bend: { n: 'Bend in tune', kind: 'run', speed: [40, 75], why: 'Blues and sad tunes use the notes between the holes.', lines: ['4↓ 4↓′ 4↓ 4↓′ 4↓ 4↓′ 4↓', '3↓ 3↓′ 3↓ 4↑ 4↓ 4↓′ 4↓', '2↓ 2↓′′ 2↓ 3↓ 3↓′ 3↓ 2↓'] },
+    bend: { n: 'Bend in tune', kind: 'run', speed: [40, 75], why: 'Blues and sad tunes use the lower notes you reach by bending.', lines: ['4↓ 4↓′ 4↓ 4↓′ 4↓ 4↓′ 4↓', '3↓ 3↓′ 3↓ 4↑ 4↓ 4↓′ 4↓', '2↓ 2↓′′ 2↓ 3↓ 3↓′ 3↓ 2↓'] },
     riff: { n: 'Riffs around 2↓', kind: 'run', speed: [80, 140], why: 'Blues and rock players use 2↓ as the home note.', lines: ['2↓ 3↓′ 4↑ 4↓ 5↓ 4↓ 4↑ 3↓′ 2↓', '2↓ 3↓ 4↓ 5↑ 5↓ 5↑ 4↓ 3↓ 2↓', '5↓ 4↓ 4↑ 3↓′ 2↓ 3↓′ 4↑ 2↓'] },
     songs: { n: 'Songs you know by heart', kind: 'songs', why: 'Songs you know are where riffs, endings and confidence come from.' },
     newsong: { n: 'Work out a new song', kind: 'self', why: 'It shows that your ear and your hands work together.', say: ['One line, in 20 minutes or less', 'A whole chorus, in 15 minutes or less', 'A chorus after hearing it two or three times'] },
@@ -35,7 +35,7 @@ export const SKILLS = {
 };
 
 // need: skill → level. also: things the app can’t measure.
-const LISTEN = 'Listen more than you play. Stop when someone sings.';
+const LISTEN = 'Listen more than you play. Play softly under a singer, and fill the gaps when they stop.';
 export const GOALS = {
   d: {
     anyone: { n: 'Jam with anyone, straight away', say: 'Someone starts a song you have never heard, and you join in within a minute.', need: { move: 3, call: 3, beat: 3, ear: 3, jump: 2, fast: 2, bend: 2, riff: 2, newsong: 3, makeup: 2 }, also: ['Harmonicas in at least C, A, D and G, because one can’t match every singer.', 'Finding a song’s key by ear.', LISTEN] },
@@ -116,7 +116,7 @@ export function newSprint(items, slot, t0, only = 1) {
   return s;
 }
 
-// What a graded go does to the saved record. need: goes in a row for smooth. Automatic needs three different days.
+// What a graded go does to the saved record. need: goes in a row for smooth. Without thinking needs three different days.
 export function advance(rec, grade, date, need = 3) {
   const x = { lv: 0, streak: 0, days: [], best: 0, ...rec, days: [...(rec?.days || [])] };
   x.streak = grade >= 2 ? x.streak + 1 : 0;
