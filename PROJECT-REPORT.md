@@ -8,6 +8,13 @@ Everything that has happened in this project: what was asked, decided, added, ch
 
 ## Latest changes
 
+### 2026-12-29: Technical work never waits for Po
+
+- **Asked for (Po):** AIs should do the coding, merging, building and other production work "right ahead instead of pause and wait for me". He asked for this rule in every project.
+- **Changed:** the block "Po's rules for every AI" in `CLAUDE.md` is now the newest shared version. It adds this standing permission and a short summary of his design rules.
+- **Kept:** the app and this project's own rules. Money, other people and anything that can't be undone still need his yes.
+- **Checked:** only `CLAUDE.md` and this report changed.
+
 ### 2026-12-28: My harmonicas, and an answer for each kind of harmonica
 - **Asked for (Po):** "how will you know what is my harmonica? You don't have section to knows you just remember what I told you. So you need to add section that I can add my harmonica. And it should also say this answer for diatonic or chromatic since we have both".
 - **Added:** "My harmonicas" (Tools, Help, the first page and each scale page): tap the keys you own, diatonic and chromatic, as many as you have. The list starts empty, is saved on the device and is in the backup. The key picker lists owned ones first. Scales, songs, chords, "Find key" and jam advice say when you have the right one. Each scale page shows where that scale is easiest on each harmonica you own.
